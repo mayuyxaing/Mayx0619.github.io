@@ -56,18 +56,33 @@ const papers = [
 ];
 
 const research = [
-  [['Active learning for expensive simulations','面向昂贵仿真的主动学习'],
-   ['I work on selecting the next simulation for a Gaussian process surrogate when each evaluation is expensive. In structural reliability, I use prediction uncertainty, distance to the failure boundary and sample coverage to improve estimates of small failure probabilities.','我研究每次仿真成本较高时，如何为高斯过程代理模型选出下一次评估的位置。在结构可靠性分析中，我利用预测不确定性、与失效边界的距离和样本覆盖情况，提高小失效概率的估计精度。']],
-  [['Data selection for neural models','神经网络训练数据选择'],
-   ['For neural channel estimation, I study which training examples to retain under a fixed budget. I compare selections based on representativeness, difficult channel conditions and redundancy, including tests on propagation conditions absent from training.','在神经网络信道估计中，我研究固定预算下应保留哪些训练样本，比较代表性、困难信道条件和样本冗余等因素，并在训练中未见的传播条件下检验模型表现。']],
-  [['Learning from agent interactions','从智能体交互中学习'],
-   ['I am interested in whether training on verified error-and-recovery traces helps language-model agents recover from new failures. Executable database tasks provide a setting where recovery can be checked against task outcomes.','我希望研究经过验证的错误与恢复轨迹，能否帮助大语言模型智能体应对新的失败。可执行的数据库任务可以用实际任务结果验证智能体是否成功恢复。']]
+  [
+    ['Active learning for expensive simulations', '面向昂贵仿真的主动学习'],
+    [
+      'I develop adaptive acquisition function selection and coverage-aware sampling methods for Kriging-based structural reliability analysis.',
+      '我研究基于 Kriging 的结构可靠性分析，主要方法包括自适应采集函数选择（Adaptive Acquisition Function Selection）和覆盖感知采样（Coverage-Aware Sampling）。'
+    ]
+  ],
+  [
+    ['Generative video modelling', '视频生成'],
+    [
+      'I am interested in video diffusion models, especially how to produce coherent motion and preserve temporal consistency across frames.',
+      '我关注视频扩散模型（Video Diffusion Models），重点研究生成视频的运动连贯性和帧间一致性。'
+    ]
+  ],
+  [
+    ['Learning from agent interactions', '从智能体交互中学习'],
+    [
+      'I am interested in using execution feedback to select interaction trajectories that help LLM agents recover from errors.',
+      '我关注如何利用执行反馈（Execution Feedback）进行交互轨迹选择（Trajectory Selection），提升大语言模型智能体的错误恢复能力。'
+    ]
+  ]
 ];
 const awards = [
-  ['2025–2026','National Scholarship for Graduate Students','研究生国家奖学金'],
-  ['2025','National Second Prize, 22nd Huawei Cup China Graduate Mathematical Contest in Modeling (team leader)','第二十二届“华为杯”中国研究生数学建模竞赛全国二等奖（队长）'],
-  ['2025–2026','Outstanding Graduate Student and New Era Youth Pioneer, Xi’an Jiaotong University','西安交通大学优秀研究生、新时代青年先锋'],
-  ['2024–2025','Second-Class Academic Scholarship, Xi’an Jiaotong University','西安交通大学二等奖学金'],
+  ['2025 ~ 2026','National Scholarship for Graduate Students','研究生国家奖学金'],
+  ['2025 ~ 2026','National Second Prize, 22nd Huawei Cup China Graduate Mathematical Contest in Modeling (team leader)','第二十二届“华为杯”中国研究生数学建模竞赛全国二等奖（队长）'],
+  ['2025 ~ 2026','Outstanding Graduate Student and New Era Youth Pioneer, Xi’an Jiaotong University','西安交通大学优秀研究生、新时代青年先锋'],
+  ['2024 ~ 2025','Second-Class Academic Scholarship, Xi’an Jiaotong University','西安交通大学二等奖学金'],
   [t('Undergraduate','本科期间'),'People’s Scholarship and Outstanding Student (twice), Harbin Institute of Technology','哈尔滨工业大学人民奖学金、优秀学生（两次）']
 ];
 const teaching = [
@@ -107,22 +122,73 @@ function paperCard(paper) {
     escape(bibtex(paper)) + '</pre></div></article>';
 }
 
-const intro = '<section class="intro" id="about"><h2>' + t('About me','个人简介') + '</h2><p>' +
-  t('I am a master’s student in Applied Statistics at Xi’an Jiaotong University, advised by Professor Liquan Mei. I received my bachelor’s degree in Big Data Management and Application from Harbin Institute of Technology.',
-    '我是西安交通大学应用统计专业硕士研究生，导师为梅立泉教授。本科就读于哈尔滨工业大学大数据管理与应用专业。') +
+const intro = '<section class="intro" id="about"><h2>' +
+  t('About me', '个人简介') + '</h2><p>' +
+  t(
+    'I’m a PhD student in the School of Computer Science and Technology at Harbin Institute of Technology, Shenzhen, where I’m advised by Professor Haijun Zhang. My research focuses on generative AI, particularly image and video generation.',
+    '我是哈尔滨工业大学（深圳）计算机科学与技术学院的博士生，师从张海军教授。我目前主要研究生成式人工智能，重点关注图像和视频生成。'
+  ) +
   '</p></section>';
 const researchIcons = ['📈','📊','💬'];
 const researchSection = section('research','🔬',t('Research interests','研究方向'),'<ul class="research">' + research.map(([label,body],index) => '<li><strong>' + entryIcon(researchIcons[index]) + local(label) + '</strong><br>' + local(body) + '</li>').join('') + '</ul>');
-const newsSection = section('news','🔥',t('News','动态'),entries([
-  ['2026.11','📄 Our numerical-simulation papers appeared in Applied Mathematics Letters and Communications in Nonlinear Science and Numerical Simulation.','📄 两篇数值模拟合作论文发表于 Applied Mathematics Letters 和 Communications in Nonlinear Science and Numerical Simulation。'],
-  ['2026.10','📄 Our gain–diversity active learning paper appeared in Structures.','📄 增益–多样性主动学习论文发表于 Structures。'],
-  ['2025–2026','🎉 Received the National Scholarship for Graduate Students.','🎉 获得研究生国家奖学金。']
+const newsSection = section('news', '🔥', t('News', '动态'), entries([
+  [
+    '2026.09.03',
+    '“Adaptive gain-diversity learning for efficient reliability assessment of engineering structures” appeared online in <em>Structures</em>.',
+    '“面向工程结构可靠性评估的自适应增益–多样性学习”在 <em>Structures</em> 在线发表。',
+    '📄'
+  ],
+  [
+    '2026.07.10',
+    '“An adaptive time-filtered fully decoupled scheme for incompressible MHD equations” appeared online in <em>Applied Mathematics Letters</em>.',
+    '“不可压缩磁流体力学方程的自适应时间滤波全解耦格式”在 <em>Applied Mathematics Letters</em> 在线发表。',
+    '📄'
+  ],
+  [
+    '2026.06.29',
+    '“Scale-free and coverage-aware active learning for Kriging-based surrogate assisted structural reliability analysis” appeared online in <em>Structural Safety</em>.',
+    '“面向 Kriging 结构可靠性分析的尺度无关与覆盖感知主动学习”在 <em>Structural Safety</em> 在线发表。',
+    '📄'
+  ],
+  [
+    '2026.06.26',
+    '“An adaptive single-step CTI-Bootstrapping temporal framework for the incompressible Navier-Stokes equations” appeared online in <em>Communications in Nonlinear Science and Numerical Simulation</em>.',
+    '“不可压缩 Navier–Stokes 方程的自适应单步 CTI-Bootstrapping 时间积分框架”在 <em>Communications in Nonlinear Science and Numerical Simulation</em> 在线发表。',
+    '📄'
+  ],
+  [
+    '2025.11.17',
+    '“Adaptive learning function selection for Kriging-assisted structural reliability analysis” appeared online in <em>Applied Mathematical Modelling</em>.',
+    '“Kriging 辅助结构可靠性分析中的主动学习函数自适应选择”在 <em>Applied Mathematical Modelling</em> 在线发表。',
+    '📄'
+  ],
+  [
+    '2025–2026',
+    'Received the National Scholarship for Graduate Students.',
+    '获得研究生国家奖学金。',
+    '🎉'
+  ]
 ]));
 const archiveLink = link(archive,t('View all publications →','查看全部论文 →'));
 const selected = section('selected','📝',t('Selected Publications','精选论文'),papers.slice(0,2).map(paperCard).join('') + '<div class="more">' + archiveLink + '</div>');
 const teachingIcons = ['📐','🔢','🧮'];
-const teachingSection = section('teaching','🎓',t('Teaching','助教经历'),entries(teaching.map(([en,zh],index) =>
-  [t('Term pending','学期待补'),'Teaching Assistant · ' + en + ' · ' + school,'助教 · ' + zh + ' · ' + school,teachingIcons[index]])));
+const teachingTerms = [
+  '2024.09–2025.06', // 高等数学
+  '2025.09–2026.06', // 线性代数
+  '2026.09–2027.01'  // 数值方法，请确认结束年份
+];
+
+const teachingSection = section(
+  'teaching',
+  '🎓',
+  t('Teaching', '助教经历'),
+  entries(teaching.map(([en, zh], index) => [
+    teachingTerms[index],
+    'Teaching Assistant · ' + en + ' · ' + school,
+    '助教 · ' + zh + ' · ' + school,
+    teachingIcons[index]
+  ]))
+);
 const contact = section('contact','✉️',t('Contact me!','联系我'),'<div class="contact"><p>' +
   t('Feel free to get in touch about active learning, surrogate models, or data selection.','欢迎来信交流主动学习、代理模型或训练数据选择。') +
   '</p><p>' + link('mailto:' + email,email) + '</p></div>');
@@ -142,11 +208,27 @@ const content = isHome
   ? intro + researchSection + newsSection + selected + section('awards','🏆',t('Honors and Awards','荣誉与奖励'),entries(awards.map((award,index) => [...award,awardIcons[index]]))) + teachingSection + hobbies + contact
   : '<h1>' + t('All Publications','全部论文') + '</h1><p class="archive-intro">' +
     t('Journal articles, full-text PDFs, and BibTeX citations.','期刊论文、全文 PDF 与 BibTeX 引用。') + '</p>' + papers.map(paperCard).join('');
-const education = '<section class="profile-education">' + heading('🎓',t('Education','教育经历')) +
-  '<ul><li><strong>' + school + '</strong><span>' + t('MSc · Applied Statistics','硕士 · 应用统计') +
-  '</span><span>' + t('2024–2027 (expected)','2024–2027（预计）') + '</span></li><li><strong>' +
-  t('Harbin Institute of Technology','哈尔滨工业大学') + '</strong><span>' +
-  t('Big Data Management and Application','大数据管理与应用') + '</span><span>2020–2024</span></li></ul></section>';
+const education = '<section class="profile-education">' +
+  heading('🎓', t('Education', '教育经历')) +
+  '<ul>' +
+    '<li><strong>' +
+      t('Harbin Institute of Technology, Shenzhen', '哈尔滨工业大学（深圳）') +
+    '</strong><span>' +
+      t('PhD · Computer Science and Technology', '博士 · 计算机科学与技术') +
+    '</span><span>' +
+      t('In progress', '在读') +
+    '</span></li>' +
+    '<li><strong>' +
+      t('Xi’an Jiaotong University', '西安交通大学') +
+    '</strong><span>' +
+      t('Master’s · Applied Statistics', '硕士 · 应用统计') +
+    '</span><span>2024.09–2027.06</span></li>' +
+    '<li><strong>' +
+      t('Harbin Institute of Technology', '哈尔滨工业大学') +
+    '</strong><span>' +
+      t('Bachelor’s · Big Data Application', '本科 · 大数据应用') +
+    '</span><span>2020.09–2024.06</span></li>' +
+  '</ul></section>';
 
 document.documentElement.lang = t('en','zh-CN');
 document.title = t(isHome ? 'Yuxiang Ma · Academic Homepage' : 'Publications · Yuxiang Ma', isHome ? '马玉祥 · 学术主页' : '全部论文 · 马玉祥');
