@@ -240,7 +240,10 @@ root.innerHTML = '<header class="top"><div class="wrap"><a class="brand" href="'
   '</nav><button class="language" id="language" type="button">' + t('Chinese','English') + '</button></div></header>' +
   '<main class="wrap layout"><aside class="profile"><div class="portrait" id="portrait" aria-hidden="true">YM</div>' +
   '<' + (isHome ? 'h1' : 'p') + ' class="name">' + name + '</' + (isHome ? 'h1' : 'p') + '><p class="affiliation">' +
-  t('Master’s student in Applied Statistics','应用统计专业硕士研究生') + '<br>' + school + '</p><div class="profile-links">' +
+  t('PhD Student in Computer Science and Technology', '计算机科学与技术博士生') +
+'<br>' +
+t('Harbin Institute of Technology, Shenzhen', '哈尔滨工业大学（深圳）') +
+'</p><div class="profile-links">' +
   link('mailto:' + email,t('Email','邮箱')) + link('https://github.com/mayuyxaing','GitHub',true) +
   link('https://scholar.google.com/citations?user=5vqM9GQAAAAJ',t('Google Scholar','谷歌学术'),true) +
   link('https://orcid.org/0009-0001-3045-608X','ORCID',true) + '</div>' + education + '</aside><div>' + content + '</div></main>';
