@@ -261,7 +261,7 @@ portrait.onload = () => {
   frame.removeAttribute('aria-hidden');
   frame.replaceChildren(portrait);
 };
-portrait.src = 'assets/portrait.jpg';
+portrait.src = 'images/yuxiang-ma.png';;
 for (const frame of document.querySelectorAll('[data-photo]')) {
   const photo = new Image();
   photo.onload = () => {
