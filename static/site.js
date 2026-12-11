@@ -193,9 +193,27 @@ const contact = section('contact','✉️',t('Contact me!','联系我'),'<div cl
   t('Feel free to get in touch about active learning, surrogate models, or data selection.','欢迎来信交流主动学习、代理模型或训练数据选择。') +
   '</p><p>' + link('mailto:' + email,email) + '</p></div>');
 const interests = [
-  ['football','⚽',t('Football','足球'),t('I’ve been a Barça fan for 12 years, and Messi is still my favourite player.','我支持巴萨已经 12 年了，梅西一直是我最喜欢的球员。')],
-  ['fitness','🏋️',t('Fitness','健身'),t('I enjoy working out in my spare time.','有空的时候我喜欢去健身。')],
-  ['guitar','🎸',t('Guitar','吉他'),t('I also enjoy playing guitar.','闲下来也喜欢弹吉他。')]
+  [
+    'football', '⚽', t('Football', '足球'),
+    t(
+      'I’ve been a Barça fan for 12 years, and Messi is still my favourite player. Fingers crossed I get to see Barça lift the Champions League trophy in 2027!',
+      '看巴萨踢球已经 12 年了，梅西依然是我最喜欢的球员。希望 2027 年能看到巴萨再一次捧起大耳朵杯！'
+    )
+  ],
+  [
+    'fitness', '🏋️', t('Fitness', '健身'),
+    t(
+      'When I’ve got a bit of time to spare, I like to head to the gym and lift a few weights. It’s a good excuse to get away from my desk.',
+      '闲着没事就去健身房随便练练，举举铁，顺便给自己找个离开书桌的理由。'
+    )
+  ],
+  [
+    'guitar', '🎸', t('Guitar', '吉他'),
+    t(
+      'I’m a folk singer in my spare time. Give me an acoustic guitar and a quiet evening, and I’ll happily spend it singing my favourite songs.',
+      '闲暇时也是个民谣歌手。一把木吉他，一个安静的晚上，弹唱几首喜欢的歌就很开心。'
+    )
+  ]
 ];
 const hobbiesTitle = t('Beyond the Lab','学术之外');
 const hobbies = section('hobbies','☕',hobbiesTitle,
