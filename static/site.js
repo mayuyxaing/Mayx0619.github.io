@@ -240,12 +240,12 @@ const education = '<section class="profile-education">' +
       t('Xi’an Jiaotong University', '西安交通大学') +
     '</strong><span>' +
       t('Master’s · Applied Statistics', '硕士 · 应用统计') +
-    '</span><span>2024.09–2027.06</span></li>' +
+    '</span><span>2024.09 ~ 2027.06</span></li>' +
     '<li><strong>' +
       t('Harbin Institute of Technology', '哈尔滨工业大学') +
     '</strong><span>' +
       t('Bachelor’s · Big Data Application', '本科 · 大数据应用') +
-    '</span><span>2020.09–2024.06</span></li>' +
+    '</span><span>2020.09 ~ 2024.06</span></li>' +
   '</ul></section>';
 
 document.documentElement.lang = t('en','zh-CN');
