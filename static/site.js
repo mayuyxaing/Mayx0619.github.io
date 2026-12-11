@@ -136,31 +136,31 @@ const newsSection = section('news', '🔥', t('News', '动态'), entries([
     '2026.09.03',
     '“Adaptive gain-diversity learning for efficient reliability assessment of engineering structures” appeared online in <em>Structures</em>.',
     '“面向工程结构可靠性评估的自适应增益–多样性学习”在 <em>Structures</em> 在线发表。',
-    '📄'
+    '🎉'
   ],
   [
     '2026.07.10',
     '“An adaptive time-filtered fully decoupled scheme for incompressible MHD equations” appeared online in <em>Applied Mathematics Letters</em>.',
     '“不可压缩磁流体力学方程的自适应时间滤波全解耦格式”在 <em>Applied Mathematics Letters</em> 在线发表。',
-    '📄'
+    '🎉'
   ],
   [
     '2026.06.29',
     '“Scale-free and coverage-aware active learning for Kriging-based surrogate assisted structural reliability analysis” appeared online in <em>Structural Safety</em>.',
     '“面向 Kriging 结构可靠性分析的尺度无关与覆盖感知主动学习”在 <em>Structural Safety</em> 在线发表。',
-    '📄'
+    '🎉'
   ],
   [
     '2026.06.26',
     '“An adaptive single-step CTI-Bootstrapping temporal framework for the incompressible Navier-Stokes equations” appeared online in <em>Communications in Nonlinear Science and Numerical Simulation</em>.',
     '“不可压缩 Navier–Stokes 方程的自适应单步 CTI-Bootstrapping 时间积分框架”在 <em>Communications in Nonlinear Science and Numerical Simulation</em> 在线发表。',
-    '📄'
+    '🎉'
   ],
   [
     '2025.11.17',
     '“Adaptive learning function selection for Kriging-assisted structural reliability analysis” appeared online in <em>Applied Mathematical Modelling</em>.',
     '“Kriging 辅助结构可靠性分析中的主动学习函数自适应选择”在 <em>Applied Mathematical Modelling</em> 在线发表。',
-    '📄'
+    '🎉'
   ],
   [
     '2025–2026',
@@ -173,9 +173,9 @@ const archiveLink = link(archive,t('View all publications →','查看全部论�
 const selected = section('selected','📝',t('Selected Publications','精选论文'),papers.slice(0,2).map(paperCard).join('') + '<div class="more">' + archiveLink + '</div>');
 const teachingIcons = ['📐','🔢','🧮'];
 const teachingTerms = [
-  '2024.09–2025.06', // 高等数学
-  '2025.09–2026.06', // 线性代数
-  '2026.09–2027.01'  // 数值方法，请确认结束年份
+  '2024.09 ~ 2025.06', // 高等数学
+  '2025.09 ~ 2026.06', // 线性代数
+  '2026.09 ~ 2027.01'  // 数值方法，请确认结束年份
 ];
 
 const teachingSection = section(
