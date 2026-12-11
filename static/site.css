@@ -28,8 +28,24 @@ h1{font:500 2.65rem/1.08 Georgia,"Microsoft YaHei",serif;color:var(--navy);lette
 .profile-links{justify-content:center;flex-wrap:nowrap;gap:8px;margin-top:10px}
 .profile-links a{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font-size:21px}
 .profile-links a:hover{background:var(--soft);text-decoration:none}
-@media(min-width:651px){.profile{margin-inline-start:-12px}}
-@media(min-width:821px){.profile{margin-inline-start:clamp(-48px,calc(562px - 50vw),-18px)}}
+@media (min-width:651px) {
+  .profile {
+    --page-gutter:21px;
+    --extension:12px;
+    margin-inline-start:calc(0px - var(--extension));
+  }
+  /* The visible sidebar includes the space between the viewport and the education list. */
+  .profile > :is(.portrait, .name, .profile-links) {
+    position:relative;
+    inset-inline-start:calc((var(--extension) - var(--page-gutter)) / 2);
+  }
+}
+@media (min-width:821px) {
+  .profile {
+    --page-gutter:max(32px, calc(50vw - 580px));
+    --extension:clamp(18px, calc(50vw - 562px), 48px);
+  }
+}
 .profile-links a,.actions a{text-decoration:none}
 .profile-links a:hover,.actions a:hover{text-decoration:underline}
 .cv{white-space:nowrap}
