@@ -234,19 +234,24 @@ document.documentElement.lang = t('en','zh-CN');
 document.title = t(isHome ? 'Yuxiang Ma · Academic Homepage' : 'Publications · Yuxiang Ma', isHome ? '马玉祥 · 学术主页' : '全部论文 · 马玉祥');
 const alternateUrl = (isHome ? 'index.html' : 'publications.html') + (chinese ? '' : '?lang=zh') + location.hash;
 const navigation = [[homepage+'#about',t('About','简介')],[homepage+'#research',t('Research','研究')],[homepage+'#news',t('News','动态')],[archive,t('Publications','论文')],[homepage+'#teaching',t('Teaching','助教')],[homepage+'#hobbies',hobbiesTitle],[homepage+'#contact',t('Contact','联系')]];
+const profileContacts = [
+  ['mailto:' + email, t('Email','邮箱'), 'fa-solid fa-envelope'],
+  ['https://github.com/mayuyxaing', 'GitHub', 'fa-brands fa-github'],
+  ['https://scholar.google.com/citations?user=5vqM9GQAAAAJ', t('Google Scholar','谷歌学术'), 'fa-brands fa-google-scholar'],
+  ['https://orcid.org/0009-0001-3045-608X', 'ORCID', 'fa-brands fa-orcid']
+];
+const profileLinks = profileContacts.map(([url, label, icon]) => {
+  const target = url.startsWith('https:') ? ' target="_blank" rel="noopener"' : '';
+  return '<a href="' + url + '" aria-label="' + label + '" title="' + label + '"' + target +
+    '><i class="' + icon + '" aria-hidden="true"></i></a>';
+}).join('');
+
 root.innerHTML = '<header class="top"><div class="wrap"><a class="brand" href="' + homepage + '">' + name +
   '</a><nav aria-label="' + t('Main navigation','主导航') + '">' + navigation.map(([url,label]) => link(url,label)).join('') +
   '<a class="cv" href="' + cv + '" target="_blank" rel="noopener">' + t('CV (PDF) ↗','简历（PDF）↗') + '</a>' +
   '</nav><button class="language" id="language" type="button">' + t('Chinese','English') + '</button></div></header>' +
   '<main class="wrap layout"><aside class="profile"><div class="portrait" id="portrait" aria-hidden="true">YM</div>' +
-  '<' + (isHome ? 'h1' : 'p') + ' class="name">' + name + '</' + (isHome ? 'h1' : 'p') + '><p class="affiliation">' +
-  t('PhD Student in Computer Science and Technology', '计算机科学与技术博士生') +
-'<br>' +
-t('Harbin Institute of Technology, Shenzhen', '哈尔滨工业大学（深圳）') +
-'</p><div class="profile-links">' +
-  link('mailto:' + email,t('Email','邮箱')) + link('https://github.com/mayuyxaing','GitHub',true) +
-  link('https://scholar.google.com/citations?user=5vqM9GQAAAAJ',t('Google Scholar','谷歌学术'),true) +
-  link('https://orcid.org/0009-0001-3045-608X','ORCID',true) + '</div>' + education + '</aside><div>' + content + '</div></main>';
+  '<' + (isHome ? 'h1' : 'p') + ' class="name">' + name + '</' + (isHome ? 'h1' : 'p') + '><div class="profile-links">' + profileLinks + '</div>' + education + '</aside><div>' + content + '</div></main>';
 document.querySelector('#language').addEventListener('click', () => {
   location.href = alternateUrl.split('#')[0] + location.hash;
 });
