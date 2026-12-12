@@ -212,27 +212,30 @@ const content = isHome
   ? intro + researchSection + newsSection + selected + section('awards','🏆',t('Honors and Awards','荣誉与奖励'),entries(awards.map((award,index) => [...award,awardIcons[index]]))) + teachingSection + hobbies + contact
   : '<h1>' + t('All Publications','全部论文') + '</h1><p class="archive-intro">' +
     t('Journal articles, full-text PDFs, and BibTeX citations.','期刊论文、全文 PDF 与 BibTeX 引用。') + '</p>' + papers.map(paperCard).join('');
-const education = '<section class="profile-education">' +
-  heading('🎓', t('Education', '教育经历')) +
-  '<ul>' +
-    '<li><strong>' +
-      t('Harbin Institute of Technology, Shenzhen', '哈尔滨工业大学（深圳）') +
-    '</strong><span>' +
-      t('PhD · Computer Science and Technology', '博士 · 计算机科学与技术') +
-    '</span><span>' +
-      t('In progress', '在读') + '</span><span>' + t('Supervisor: ', '导师：') + zhang +
-    '</span></li>' +
-    '<li><strong>' +
-      t('Xi’an Jiaotong University', '西安交通大学') +
-    '</strong><span>' +
-      t('Master’s · Applied Statistics', '硕士 · 应用统计') +
-    '</span><span>2024.09 ~ 2027.06</span><span>' + t('Supervisor: ', '导师：') + mei + '</span><span>' + t('Co-supervisor: ', '联合导师：') + guo + '</span></li>' +
-    '<li><strong>' +
-      t('Harbin Institute of Technology', '哈尔滨工业大学') +
-    '</strong><span>' +
-      t('Bachelor’s · Big Data Application', '本科 · 大数据应用') +
-    '</span><span>2020.09 ~ 2024.06</span></li>' +
-  '</ul></section>';
+const education = `
+  <section class="profile-education">
+    ${heading('🎓', t('Education', '教育经历'))}
+    <ul>
+      <li>
+        <span>${t('In progress', '在读')}</span>
+        <strong>${t('Harbin Institute of Technology, Shenzhen', '哈尔滨工业大学（深圳）')}</strong>
+        <span>${t('PhD · Computer Science and Technology', '博士 · 计算机科学与技术')}</span>
+        <span>${t('Supervisor: ', '导师：')}${zhang}</span>
+      </li>
+      <li>
+        <span>2024.09 ~ 2027.06</span>
+        <strong>${t('Xi’an Jiaotong University', '西安交通大学')}</strong>
+        <span>${t('Master’s · Applied Statistics', '硕士 · 应用统计')}</span>
+        <span>${t('Supervisor: ', '导师：')}${mei}</span>
+        <span>${t('Co-supervisor: ', '联合导师：')}${guo}</span>
+      </li>
+      <li>
+        <span>2020.09 ~ 2024.06</span>
+        <strong>${t('Harbin Institute of Technology', '哈尔滨工业大学')}</strong>
+        <span>${t('Bachelor’s · Big Data Application', '本科 · 大数据应用')}</span>
+      </li>
+    </ul>
+  </section>`;
 
 document.documentElement.lang = t('en','zh-CN');
 document.title = t(isHome ? 'Yuxiang Ma · Academic Homepage' : 'Publications · Yuxiang Ma', isHome ? '马玉祥 · 学术主页' : '全部论文 · 马玉祥');
