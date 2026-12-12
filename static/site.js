@@ -122,11 +122,15 @@ function paperCard(paper) {
     escape(bibtex(paper)) + '</pre></div></article>';
 }
 
+const zhang = link('https://www.dl2link.com/', t('Professor Haijun Zhang', '张海军教授'), true);
+const mei = link('https://gr.xjtu.edu.cn/web/lqmei/', t('Professor Liquan Mei', '梅立泉教授'), true);
+const guo = link('https://gr.xjtu.edu.cn/web/shiminguo/', t('Professor Shimin Guo', '郭士民教授'), true);
+
 const intro = '<section class="intro" id="about"><h2>' +
   t('About me', '个人简介') + '</h2><p>' +
   t(
-    'I’m a PhD student in the School of Computer Science and Technology at Harbin Institute of Technology, Shenzhen, where I’m advised by Professor Haijun Zhang. My research focuses on generative AI, particularly image and video generation.',
-    '我是哈尔滨工业大学（深圳）计算机科学与技术学院的博士生，师从张海军教授。我目前主要研究生成式人工智能，重点关注图像和视频生成。'
+    'I’m a PhD student in the School of Computer Science and Technology at Harbin Institute of Technology, Shenzhen, where I’m advised by ' + zhang + '. My research focuses on generative AI, particularly image and video generation.',
+    '我是哈尔滨工业大学（深圳）计算机科学与技术学院的博士生，师从' + zhang + '。我目前主要研究生成式人工智能，重点关注图像和视频生成。'
   ) +
   '</p></section>';
 const researchIcons = ['📈','📊','💬'];
@@ -193,27 +197,9 @@ const contact = section('contact','✉️',t('Contact me!','联系我'),'<div cl
   t('Feel free to get in touch about active learning, surrogate models, or data selection.','欢迎来信交流主动学习、代理模型或训练数据选择。') +
   '</p><p>' + link('mailto:' + email,email) + '</p></div>');
 const interests = [
-  [
-    'football', '⚽', t('Football', '足球'),
-    t(
-      'I’ve been a Barça fan for 12 years, and Messi is still my favourite player. Fingers crossed I get to see Barça lift the Champions League trophy in 2027!',
-      '看巴萨踢球已经 12 年了，梅西依然是我最喜欢的球员。希望 2027 年能看到巴萨再一次捧起大耳朵杯！'
-    )
-  ],
-  [
-    'fitness', '🏋️', t('Fitness', '健身'),
-    t(
-      'When I’ve got a bit of time to spare, I like to head to the gym and lift a few weights. It’s a good excuse to get away from my desk.',
-      '闲着没事就去健身房随便练练，举举铁，顺便给自己找个离开书桌的理由。'
-    )
-  ],
-  [
-    'guitar', '🎸', t('Guitar', '吉他'),
-    t(
-      'I’m a folk singer in my spare time. Give me an acoustic guitar and a quiet evening, and I’ll happily spend it singing my favourite songs.',
-      '闲暇时也是个民谣歌手。一把木吉他，一个安静的晚上，弹唱几首喜欢的歌就很开心。'
-    )
-  ]
+  ['football','⚽',t('Football','足球'),t('I’ve been a Barça fan for 12 years, and Messi is still my favourite player. Fingers crossed I get to see Barça lift the Champions League trophy in 2027!','看巴萨踢球已经 12 年了，梅西依然是我最喜欢的球员。希望 2027 年能看到巴萨再一次捧起大耳朵杯！')],
+  ['fitness','🏋️',t('Fitness','健身'),t('When I’ve got a bit of time to spare, I like to head to the gym and lift a few weights. It’s a good excuse to get away from my desk.','闲着没事就去健身房随便练练，举举铁，顺便给自己找个离开书桌的理由。')],
+  ['guitar','🎸',t('Guitar','吉他'),t('I’m a folk singer in my spare time. Give me an acoustic guitar and a quiet evening, and I’ll happily spend it singing my favourite songs.','闲暇时也是个民谣歌手。一把木吉他，一个安静的晚上，弹唱几首喜欢的歌就很开心。')]
 ];
 const hobbiesTitle = t('Beyond the Lab','学术之外');
 const hobbies = section('hobbies','☕',hobbiesTitle,
@@ -234,13 +220,13 @@ const education = '<section class="profile-education">' +
     '</strong><span>' +
       t('PhD · Computer Science and Technology', '博士 · 计算机科学与技术') +
     '</span><span>' +
-      t('In progress', '在读') +
+      t('In progress', '在读') + '</span><span>' + t('Supervisor: ', '导师：') + zhang +
     '</span></li>' +
     '<li><strong>' +
       t('Xi’an Jiaotong University', '西安交通大学') +
     '</strong><span>' +
       t('Master’s · Applied Statistics', '硕士 · 应用统计') +
-    '</span><span>2024.09 ~ 2027.06</span></li>' +
+    '</span><span>2024.09 ~ 2027.06</span><span>' + t('Supervisor: ', '导师：') + mei + '</span><span>' + t('Co-supervisor: ', '联合导师：') + guo + '</span></li>' +
     '<li><strong>' +
       t('Harbin Institute of Technology', '哈尔滨工业大学') +
     '</strong><span>' +
