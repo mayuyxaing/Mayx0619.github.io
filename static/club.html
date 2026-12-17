@@ -59,13 +59,32 @@ main h2 {font-size:clamp(1.35rem,2.65vw,2rem);line-height:1.25}
   .hero h1 {font-size:clamp(1rem,7vw,2.5rem)}
 }
 .photo img[hidden]{display:none}
+
+main {width:min(1800px,calc(100% - 48px))}
+.archive-columns {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,54px)}
+.archive-columns section {min-width:0;scroll-margin-top:24px}
+.archive-columns .grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+#people-section {margin-top:0}
+#people h3:first-child {margin-top:0}
+.photo {aspect-ratio:5/6}
+.photo span {padding:12px;text-align:center;overflow-wrap:anywhere}
+.photo img {object-fit:contain;background:#e8ecfa}
+.trophy:hover img,.trophy:focus-visible img {transform:none}
+.card-copy {overflow-wrap:anywhere}
+@media (max-width:1050px) {
+  .archive-columns {grid-template-columns:1fr}
+}
+@media (max-width:640px) {
+  main {width:calc(100% - 28px)}
+  .archive-columns .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 <nav><a id="back" href="index.html#hobbies"></a><a id="language" href="?lang=zh">中文</a></nav>
 <header class="hero"><div class="hero-inner">
 <a href="https://www.fcbarcelona.com/en/club/identity/the-crest"><img class="crest" src="https://images.fotmob.com/image_resources/logo/teamlogo/8634.png" alt="FC Barcelona crest" width="180" height="180"></a>
 <div><p class="club">FC BARCELONA</p><h1 lang="ca">Més que un club</h1><p lang="es">Somos más que un club.</p></div>
 </div></header>
-<main><div class="section-nav"><a id="honours-tab" href="#honours-section"></a><a id="people-tab" href="#people-section"></a></div><section id="honours-section"><h2 id="title"></h2><div class="grid" id="trophies"></div></section><section id="people-section"><h2 id="people-title"></h2><div id="people"></div></section>
+<main><div class="section-nav"><a id="honours-tab" href="#honours-section"></a><a id="people-tab" href="#people-section"></a></div><div class="archive-columns"><section id="honours-section"><h2 id="title"></h2><div class="grid" id="trophies"></div></section><section id="people-section"><h2 id="people-title"></h2><div id="people"></div></section></div>
 <p class="sources"><a id="source" href="https://www.fcbarcelona.com/en/football/first-team/honours"></a></p></main>
 <script>
 const zh = new URLSearchParams(location.search).get('lang') === 'zh';
