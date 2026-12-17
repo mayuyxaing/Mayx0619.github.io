@@ -169,9 +169,10 @@ const people = [
 const playerCard = ([number,id,en,cn]) =>
   '<article class="trophy">' + photo('assets/club/people/' + id + '.jpg', locale(en,cn)) +
   '<strong class="card-copy" title="' + locale(en,cn) + '">' + (number ? number + ' · ' : '') + locale(en,cn) + '</strong></article>';
+const legendsStart = people.findIndex(([, id]) => id === 'messi');
 document.querySelector('#people').innerHTML = [
-  [locale('2026 ~ 27 First Team','2026 ~ 27 一线队'), people.filter(([number]) => number)],
-  [locale('Club Legends','历史功勋'), people.filter(([number]) => !number)]
+  [locale('2026 ~ 27 First Team','2026 ~ 27 一线队'), people.slice(0, legendsStart)],
+  [locale('Club Legends','历史功勋'), people.slice(legendsStart)]
 ].map(([title, players], index) => (index ? '<h3 class="legends-title">' + title + '</h3>' : '') + '<div class="grid" aria-label="' + title + '">' +
   players.map(playerCard).join('') + '</div>').join('');
 
