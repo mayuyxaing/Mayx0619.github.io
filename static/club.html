@@ -78,6 +78,13 @@ main {width:min(1800px,calc(100% - 48px))}
   main {width:calc(100% - 28px)}
   .archive-columns .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+#trophies {grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+#trophies .photo {aspect-ratio:auto}
+#trophies .photo span {grid-area:1/1;aspect-ratio:16/9;width:100%;display:grid;place-items:center}
+#trophies .photo img {grid-area:1/1;position:relative;height:auto;display:block}
+#trophies .photo img[hidden] {display:none}
+#trophies .photo:has(img:not([hidden])) span {display:none}
 </style>
 <nav><a id="back" href="index.html#hobbies"></a><a id="language" href="?lang=zh">中文</a></nav>
 <header class="hero"><div class="hero-inner">
@@ -102,38 +109,38 @@ document.querySelector('#people-tab').textContent = locale('People','人物');
 document.querySelector('#people-title').textContent = locale('People','人物');
 
 function photo(path, label) {
-  return '<div class="photo"><span>' + label + '</span><img src="' + path +
+  return '<div class="photo"><span>' + label + '</span><img src="' + path + '?v=1fc9209' +
     '" alt="" loading="lazy" onerror="this.hidden=true"></div>';
 }
 
 const people = [
-  ["1","joan-garcia","Joan García","霍安·加西亚"],
-  ["2","joao-cancelo","João Cancelo","若昂·坎塞洛"],
-  ["3","alejandro-balde","Alejandro Balde","亚历杭德罗·巴尔德"],
-  ["4","brian-farinas","Brian Fariñas","布赖恩·法里尼亚斯"],
-  ["5","pau-cubarsi","Pau Cubarsí","保·库巴西"],
-  ["6","gavi","Pablo Martín Páez Gavira (Gavi)","巴勃罗·马丁·派斯·加维拉（加维）"],
-  ["7","fermin-lopez","Fermín López","费尔明·洛佩斯"],
-  ["8","pedri","Pedro González López (Pedri)","佩德罗·冈萨雷斯·洛佩斯（佩德里）"],
-  ["9","gabriel-jesus","Gabriel Jesus","加布里埃尔·热苏斯"],
-  ["10","yamal","Lamine Yamal","拉明·亚马尔"],
-  ["11","raphinha","Raphael Dias Belloli (Raphinha)","拉斐尔·迪亚斯·贝洛利（拉菲尼亚）"],
-  ["12","xavi-espart","Xavi Espart","哈维·埃斯帕特"],
-  ["13","szczesny","Wojciech Szczęsny","沃伊切赫·什琴斯尼"],
-  ["14","karim-adeyemi","Karim Adeyemi","卡里姆·阿德耶米"],
-  ["15","andreas-christensen","Andreas Christensen","安德烈亚斯·克里斯滕森"],
-  ["16","rodrigo","Rodrigo","罗德里戈"],
-  ["17","anthony-gordon","Anthony Gordon","安东尼·戈登"],
-  ["18","gerard-martin","Gerard Martín","赫拉德·马丁"],
-  ["19","roony-bardghji","Roony Bardghji","鲁尼·巴尔德吉"],
-  ["20","dani-olmo","Dani Olmo","达尼·奥尔莫"],
-  ["21","frenkie-de-jong","Frenkie de Jong","弗伦基·德容"],
-  ["22","marc-bernal","Marc Bernal","马克·贝尔纳尔"],
-  ["23","jules-kounde","Jules Koundé","儒勒·孔德"],
-  ["24","eric-garcia","Eric García","埃里克·加西亚"],
-  ["25","dominik-livakovic","Dominik Livaković","多米尼克·利瓦科维奇"],
-  ["27","jesse-bisiwu","Jesse Bisiwu","杰西·比西乌"],
-  ["29","hamza-abdelkarim","Hamza Abdelkarim","哈姆扎·阿卜杜勒卡里姆"],
+  ["","joan-garcia","Joan García","霍安·加西亚"],
+  ["","joao-cancelo","João Cancelo","若昂·坎塞洛"],
+  ["","alejandro-balde","Alejandro Balde","亚历杭德罗·巴尔德"],
+  ["","brian-farinas","Brian Fariñas","布赖恩·法里尼亚斯"],
+  ["","pau-cubarsi","Pau Cubarsí","保·库巴西"],
+  ["","gavi","Pablo Martín Páez Gavira (Gavi)","巴勃罗·马丁·派斯·加维拉（加维）"],
+  ["","fermin-lopez","Fermín López","费尔明·洛佩斯"],
+  ["","pedri","Pedro González López (Pedri)","佩德罗·冈萨雷斯·洛佩斯（佩德里）"],
+  ["","gabriel-jesus","Gabriel Jesus","加布里埃尔·热苏斯"],
+  ["","yamal","Lamine Yamal","拉明·亚马尔"],
+  ["","raphinha","Raphael Dias Belloli (Raphinha)","拉斐尔·迪亚斯·贝洛利（拉菲尼亚）"],
+  ["","xavi-espart","Xavi Espart","哈维·埃斯帕特"],
+  ["","szczesny","Wojciech Szczęsny","沃伊切赫·什琴斯尼"],
+  ["","karim-adeyemi","Karim Adeyemi","卡里姆·阿德耶米"],
+  ["","andreas-christensen","Andreas Christensen","安德烈亚斯·克里斯滕森"],
+  ["","rodrigo","Rodrigo","罗德里戈"],
+  ["","anthony-gordon","Anthony Gordon","安东尼·戈登"],
+  ["","gerard-martin","Gerard Martín","赫拉德·马丁"],
+  ["","roony-bardghji","Roony Bardghji","鲁尼·巴尔德吉"],
+  ["","dani-olmo","Dani Olmo","达尼·奥尔莫"],
+  ["","frenkie-de-jong","Frenkie de Jong","弗伦基·德容"],
+  ["","marc-bernal","Marc Bernal","马克·贝尔纳尔"],
+  ["","jules-kounde","Jules Koundé","儒勒·孔德"],
+  ["","eric-garcia","Eric García","埃里克·加西亚"],
+  ["","dominik-livakovic","Dominik Livaković","多米尼克·利瓦科维奇"],
+  ["","jesse-bisiwu","Jesse Bisiwu","杰西·比西乌"],
+  ["","hamza-abdelkarim","Hamza Abdelkarim","哈姆扎·阿卜杜勒卡里姆"],
   ["","messi","Lionel Andrés Messi","利昂内尔·安德烈斯·梅西"],
   ["","iniesta","Andrés Iniesta Luján","安德烈斯·伊涅斯塔·卢汉"],
   ["","xavi","Xavier Hernández Creus","哈维尔·埃尔南德斯·克雷乌斯"],
@@ -178,12 +185,11 @@ const trophies = [
 ];
 document.querySelector('#trophies').innerHTML = trophies.map(([date,key,article]) => {
   const [en,cn] = competitions[key];
-  const label = article ? locale('Official coverage ↗','官方夺冠报道 ↗') : locale('Find celebration photos ↗','查找夺冠照片 ↗');
   const url = article || 'https://www.google.com/search?tbm=isch&q=' +
     encodeURIComponent('FC Barcelona ' + en + ' trophy celebration ' + date);
   return '<a class="trophy" href="' + url + '" target="_blank" rel="noopener">' +
     photo('assets/club/honours/' + date + '-' + key + '.jpg', locale('FC BARCELONA','巴塞罗那')) + '<div class="card-copy"><time datetime="' + date + '">' + date.replace('-', '.') + '</time>' +
-    '<strong>' + locale(en,cn) + '</strong><span class="gallery">' + label + '</span></div></a>';
+    '<strong>' + locale(en + ' Champions', cn + '冠军') + '</strong></div></a>';
 }).join('');
 
 if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches &&
