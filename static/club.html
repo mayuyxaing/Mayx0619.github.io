@@ -58,6 +58,7 @@ main h2 {font-size:clamp(1.35rem,2.65vw,2rem);line-height:1.25}
   .hero-inner {flex-direction:column;text-align:center;gap:18px}
   .hero h1 {font-size:clamp(1rem,7vw,2.5rem)}
 }
+.photo img[hidden]{display:none}
 </style>
 <nav><a id="back" href="index.html#hobbies"></a><a id="language" href="?lang=zh">中文</a></nav>
 <header class="hero"><div class="hero-inner">
@@ -83,7 +84,7 @@ document.querySelector('#people-title').textContent = locale('People','人物');
 
 function photo(path, label) {
   return '<div class="photo"><span>' + label + '</span><img src="' + path +
-    '" alt="" loading="lazy" hidden onload="this.hidden=false"></div>';
+    '" alt="" loading="lazy" onerror="this.hidden=true"></div>';
 }
 
 const people = [
