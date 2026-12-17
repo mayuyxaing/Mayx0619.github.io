@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Club · Barça Trophy Archive</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c101f;color:#fff;font:16px/1.5 "Segoe UI",system-ui,sans-serif}a{color:inherit}nav,main,.hero-inner{width:min(1100px,calc(100% - 40px));margin:auto}nav{display:flex;justify-content:space-between;padding:22px 0}.hero{background:linear-gradient(100deg,#111e49 12%,#151a3edb 46%,#8b143bb8),url('assets/hobbies/football.jpg') center 38%/cover;border-block:1px solid #ffffff26}.hero-inner{display:flex;align-items:center;gap:clamp(20px,6vw,84px);padding:clamp(55px,12vw,155px) 0}.crest{width:clamp(74px,16vw,180px);filter:drop-shadow(0 0 30px #ffc76b50)}.club{margin:0;color:#ffd179;font-weight:750;letter-spacing:.19em}h1{font-size:clamp(2.6rem,8vw,7rem);line-height:.96;letter-spacing:-.055em;text-transform:uppercase;margin:.16em 0}main{padding:46px 0 70px}h2{font-size:2rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}.trophy{border:1px solid #ffffff28;border-top:3px solid #a5214b;border-radius:12px;padding:20px;background:#171d35;text-decoration:none;display:grid;gap:6px;transition:background .2s,transform .2s}.trophy:hover,.trophy:focus-visible{background:#262e50;transform:translateY(-3px)}time{color:#ffd179;font-variant-numeric:tabular-nums}.gallery{color:#c3cbea;font-size:.9rem}.sources{margin-top:30px;color:#bac3df}@media(prefers-reduced-motion:reduce){.trophy{transition:none}}
+
+body{background:#f4f6ff;color:#192549}
+nav{font-weight:700}nav a{text-decoration:none}
+.hero{color:white;border:0;background:radial-gradient(ellipse at 76% 8%,#ffb35788,transparent 55%),linear-gradient(115deg,#164dc8 0%,#4255e0 44%,#b72565 76%,#eb4664 100%)}
+.hero-inner{position:relative;isolation:isolate;overflow:hidden}
+.hero-inner::before{content:"";position:absolute;inset:-30% -15% -30% 35%;z-index:-1;transform:skewX(-20deg);background:repeating-linear-gradient(90deg,transparent 0 54px,#fff2 55px 57px)}
+.hero h1{text-shadow:0 8px 26px #25245660}
+.club{color:#ffe193}
+.section-nav{display:flex;gap:12px;margin-bottom:38px}
+.section-nav a{padding:10px 18px;border-radius:99px;background:white;color:#214bb2;box-shadow:0 3px 16px #24387a14;font-weight:700;text-decoration:none}
+.trophy{padding:0;background:white;color:#192549;overflow:hidden;border:1px solid #e0e5f6;box-shadow:0 6px 22px #182a6b0d}
+.trophy:hover,.trophy:focus-visible{background:#fff4f7}
+.trophy time{color:#a91e51;font-weight:750}
+.card-copy{display:grid;gap:4px;padding:14px 18px 18px}
+.gallery,.sources{color:#495a83}
+.photo{display:grid;aspect-ratio:16/10;place-items:center;color:white;background:linear-gradient(140deg,#205bd7,#743acc 55%,#dc3e72);position:relative;overflow:hidden}
+.photo span{font-weight:800;opacity:.85;letter-spacing:.08em}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#people-section{margin-top:55px}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-inner::before {animation: stadium-lights 9s ease-in-out infinite alternate}
+  .hero h1 {animation: title-arrival .85s cubic-bezier(.16,1,.3,1) both}
+  .crest {animation: title-arrival .9s .12s cubic-bezier(.16,1,.3,1) both}
+  .trophy {transition: background .2s, transform .25s, box-shadow .25s, opacity .55s}
+  .trophy img {transition: transform .45s}
+  .trophy:hover, .trophy:focus-visible {box-shadow:0 12px 36px #384fc534}
+  .trophy:hover img, .trophy:focus-visible img {transform:scale(1.06)}
+  .trophy.awaiting-reveal {opacity:0;transform:translateY(16px)}
+  .trophy.awaiting-reveal:focus-visible {opacity:1;transform:none}
+}
+@keyframes stadium-lights {
+  from {transform:skewX(-20deg) translateX(-12%);opacity:.35}
+  to {transform:skewX(-20deg) translateX(12%);opacity:.9}
+}
+@keyframes title-arrival {
+  from {opacity:0;transform:translateY(18px) scale(.97)}
+  to {opacity:1;transform:none}
+}
+</style>
+<nav><a id="back" href="index.html#hobbies"></a><a id="language" href="?lang=zh">中文</a></nav>
+<header class="hero"><div class="hero-inner">
+<a href="https://www.fcbarcelona.com/en/club/identity/the-crest"><img class="crest" src="https://images.fotmob.com/image_resources/logo/teamlogo/8634.png" alt="FC Barcelona crest" width="180" height="180"></a>
+<div><p class="club">FC BARCELONA</p><h1 lang="ca">Més que<br>un club</h1><p lang="es">Somos más que un club.</p></div>
+</div></header>
+<main><div class="section-nav"><a id="honours-tab" href="#honours-section"></a><a id="people-tab" href="#people-section"></a></div><section id="honours-section"><h2 id="title"></h2><div class="grid" id="trophies"></div></section><section id="people-section"><h2 id="people-title"></h2><div class="grid" id="people"></div></section>
+<p class="sources"><a id="source" href="https://www.fcbarcelona.com/en/football/first-team/honours"></a></p></main>
+<script>
+const zh = new URLSearchParams(location.search).get('lang') === 'zh';
+document.documentElement.lang = zh ? 'zh-CN' : 'en';
+const locale = (en, cn) => zh ? cn : en;
+document.querySelector('#back').textContent = locale('← Beyond the Lab','← 学术之外');
+document.querySelector('#back').href = 'index.html' + (zh ? '?lang=zh' : '') + '#hobbies';
+document.querySelector('#language').textContent = locale('中文','English');
+document.querySelector('#language').href = zh ? 'club.html' : '?lang=zh';
+document.querySelector('#title').textContent = locale('Men’s first-team trophies · Since 2015','男足一线队夺冠时间线 · 2015 年至今');
+document.querySelector('#source').textContent = locale('FC Barcelona official honours','巴萨官方荣誉名录');
+
+document.querySelector('#honours-tab').textContent = locale('Honours','荣誉');
+document.querySelector('#people-tab').textContent = locale('People','人物');
+document.querySelector('#people-title').textContent = locale('People','人物');
+
+function photo(path, label) {
+  return '<div class="photo"><span>' + label + '</span><img src="' + path +
+    '" alt="" loading="lazy" hidden onload="this.hidden=false"></div>';
+}
+
+const people = [
+  ['messi','Lionel Messi','利昂内尔·梅西'],
+  ['iniesta','Andrés Iniesta','安德烈斯·伊涅斯塔'],
+  ['xavi','Xavi Hernández','哈维·埃尔南德斯'],
+  ['busquets','Sergio Busquets','塞尔吉奥·布斯克茨'],
+  ['pedri','Pedri','佩德里'],
+  ['yamal','Lamine Yamal','拉明·亚马尔']
+];
+document.querySelector('#people').innerHTML = people.map(([id,en,cn]) =>
+  '<article class="trophy">' + photo('assets/club/people/' + id + '.jpg', locale(en,cn)) +
+  '<strong class="card-copy">' + locale(en,cn) + '</strong></article>'
+).join('');
+const competitions = {
+  liga: ['La Liga','西甲'],
+  cup: ['Copa del Rey','国王杯'],
+  super: ['Spanish Super Cup','西班牙超级杯'],
+  ucl: ['UEFA Champions League','欧冠'],
+  uefa: ['UEFA Super Cup','欧洲超级杯'],
+  world: ['FIFA Club World Cup','世俱杯']
+};
+const trophies = [
+  ['2026-05','liga','https://www.fcbarcelona.com/en/football/first-team/news/4501708/the-29th-league-title-in-fc-barcelona-history'],
+  ['2026-01','super','https://www.fcbarcelona.com/en/football/first-team/news/4432880/super-cup-champions-back-in-barcelona'],
+  ['2025-05','liga'], ['2025-04','cup'], ['2025-01','super'],
+  ['2023-05','liga'], ['2023-01','super'],
+  ['2021-04','cup'],
+  ['2019-04','liga'],
+  ['2018-08','super'], ['2018-04','liga'], ['2018-04','cup'],
+  ['2017-05','cup'],
+  ['2016-08','super'], ['2016-05','cup'], ['2016-05','liga'],
+  ['2015-12','world'], ['2015-08','uefa'], ['2015-06','ucl'],
+  ['2015-05','cup'], ['2015-05','liga']
+];
+document.querySelector('#trophies').innerHTML = trophies.map(([date,key,article]) => {
+  const [en,cn] = competitions[key];
+  const label = article ? locale('Official coverage ↗','官方夺冠报道 ↗') : locale('Find celebration photos ↗','查找夺冠照片 ↗');
+  const url = article || 'https://www.google.com/search?tbm=isch&q=' +
+    encodeURIComponent('FC Barcelona ' + en + ' trophy celebration ' + date);
+  return '<a class="trophy" href="' + url + '" target="_blank" rel="noopener">' +
+    photo('assets/club/honours/' + date + '-' + key + '.jpg', locale('FC BARCELONA','巴塞罗那')) + '<div class="card-copy"><time datetime="' + date + '">' + date.replace('-', '.') + '</time>' +
+    '<strong>' + locale(en,cn) + '</strong><span class="gallery">' + label + '</span></div></a>';
+}).join('');
+
+if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches &&
+    'IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.remove('awaiting-reveal');
+      reveal.unobserve(entry.target);
+    }
+  });
+  for (const card of document.querySelectorAll('.trophy')) {
+    if (card.getBoundingClientRect().top < window.innerHeight) continue;
+    card.classList.add('awaiting-reveal');
+    reveal.observe(card);
+  }
+}
+</script>
+</html>
