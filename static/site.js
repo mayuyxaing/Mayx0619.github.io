@@ -207,7 +207,7 @@ const hobbies = section('hobbies','☕',hobbiesTitle,
     '<figure class="hobby-card"><div class="hobby-image" data-photo="' + key + '" data-label="' + label +
     '" aria-hidden="true">' + icon + '</div><figcaption><h3>' + label +
     '</h3><p>' + description + '</p></figcaption></figure>').join('') + '</div>');
-const awardIcons = ['🎓','🥈','🌟'];
+const awardIcons = ['🎓','🥈','🌟','🎓','🥈'];
 const content = isHome
   ? intro + researchSection + newsSection + selected + section('awards','🏆',t('Honors and Awards','荣誉与奖励'),entries(awards.map((award,index) => [...award,awardIcons[index]]))) + teachingSection + hobbies + contact
   : '<h1>' + t('All Publications','全部论文') + '</h1><p class="archive-intro">' +
