@@ -89,9 +89,15 @@ main {width:min(1800px,calc(100% - 48px))}
 #people > .grid + .grid {margin-top:18px}
 @media (min-width:1051px) {
   .archive-columns {position:relative}
-  .archive-columns::before {content:"";position:absolute;inset-block:0;left:50%;border-left:1px solid #e2e8f1;pointer-events:none}
+  .archive-columns::before {content:"";position:absolute;inset-block:0;left:50%;border-left:2px solid #c4cde3;pointer-events:none}
   .section-nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,54px);justify-items:start}
 }
+
+.legends-title {margin:30px 0 14px}
+.card-copy {min-width:0;text-align:center;padding-inline:8px}
+#trophies .card-copy {display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.card-copy strong,#people .card-copy {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#trophies > .honour-stack {display:grid;gap:14px;min-width:0}
 </style>
 <nav><a id="back" href="index.html#hobbies"></a><a id="language" href="?lang=zh">中文</a></nav>
 <header class="hero"><div class="hero-inner">
@@ -126,25 +132,25 @@ const people = [
   ["","yamal","Lamine Yamal","拉明·亚马尔"],
   ["","pedri","Pedro González López (Pedri)","佩德罗·冈萨雷斯·洛佩斯（佩德里）"],
   ["","fermin-lopez","Fermín López","费尔明·洛佩斯"],
+  ["","frenkie-de-jong","Frenkie de Jong","弗伦基·德容"],
   ["","anthony-gordon","Anthony Gordon","安东尼·戈登"],
-  ["","dani-olmo","Dani Olmo","达尼·奥尔莫"],
-  ["","jules-kounde","Jules Koundé","朱尔斯·孔德"],
   ["","joao-cancelo","João Cancelo","若昂·坎塞洛"],
-  ["","frenkie-de-jong","Frenkie de Jong","弗朗基·德容"],
-  ["","gerard-martin","Gerard Martín","杰拉德·马丁"],
+  ["","dani-olmo","Dani Olmo","达尼·奥尔莫"],
+  ["","gerard-martin","Gerard Martín","赫拉德·马丁"],
   ["","karim-adeyemi","Karim Adeyemi","卡里姆·阿德耶米"],
   ["","eric-garcia","Eric García","埃里克·加西亚"],
+  ["","jules-kounde","Jules Koundé","儒勒·孔德"],
   ["","alejandro-balde","Alejandro Balde","亚历杭德罗·巴尔德"],
   ["","pau-cubarsi","Pau Cubarsí","保·库巴西"],
-  ["","rodrigo","Rodrigo","罗德里戈"],
   ["","gavi","Pablo Martín Páez Gavira (Gavi)","巴勃罗·马丁·派斯·加维拉（加维）"],
   ["","gabriel-jesus","Gabriel Jesus","加布里埃尔·热苏斯"],
   ["","xavi-espart","Xavi Espart","哈维·埃斯帕特"],
   ["","szczesny","Wojciech Szczęsny","沃伊切赫·什琴斯尼"],
+  ["","rodrigo","Rodrigo","罗德里戈"],
   ["","andreas-christensen","Andreas Christensen","安德烈亚斯·克里斯滕森"],
   ["","roony-bardghji","Roony Bardghji","鲁尼·巴尔德吉"],
-  ["","brian-farinas","Brian Fariñas","布赖恩·法里尼亚斯"],
   ["","marc-bernal","Marc Bernal","马克·贝尔纳尔"],
+  ["","brian-farinas","Brian Fariñas","布赖恩·法里尼亚斯"],
   ["","dominik-livakovic","Dominik Livaković","多米尼克·利瓦科维奇"],
   ["","jesse-bisiwu","Jesse Bisiwu","杰西·比西乌"],
   ["","hamza-abdelkarim","Hamza Abdelkarim","哈姆扎·阿卜杜勒卡里姆"],
@@ -162,11 +168,11 @@ const people = [
 ];
 const playerCard = ([number,id,en,cn]) =>
   '<article class="trophy">' + photo('assets/club/people/' + id + '.jpg', locale(en,cn)) +
-  '<strong class="card-copy">' + (number ? number + ' · ' : '') + locale(en,cn) + '</strong></article>';
+  '<strong class="card-copy" title="' + locale(en,cn) + '">' + (number ? number + ' · ' : '') + locale(en,cn) + '</strong></article>';
 document.querySelector('#people').innerHTML = [
-  [locale('2026–27 First Team','2026–27 一线队'), people.filter(([number]) => number)],
-  [locale('Former Players','巴萨旧将'), people.filter(([number]) => !number)]
-].map(([title, players]) => '<div class="grid" aria-label="' + title + '">' +
+  [locale('2026 ~ 27 First Team','2026 ~ 27 一线队'), people.filter(([number]) => number)],
+  [locale('Club Legends','历史功勋'), people.filter(([number]) => !number)]
+].map(([title, players], index) => (index ? '<h3 class="legends-title">' + title + '</h3>' : '') + '<div class="grid" aria-label="' + title + '">' +
   players.map(playerCard).join('') + '</div>').join('');
 
 const competitions = {
@@ -190,14 +196,17 @@ const trophies = [
   ['2015-12','world'], ['2015-08','uefa'], ['2015-06','ucl'],
   ['2015-05','cup'], ['2015-05','liga']
 ];
-document.querySelector('#trophies').innerHTML = trophies.map(([date,key,article]) => {
+const trophyCards = trophies.map(([date,key,article]) => {
   const [en,cn] = competitions[key];
   const url = article || 'https://www.google.com/search?tbm=isch&q=' +
     encodeURIComponent('FC Barcelona ' + en + ' trophy celebration ' + date);
   return '<a class="trophy" href="' + url + '" target="_blank" rel="noopener">' +
     photo('assets/club/honours/' + date + '-' + key + '.jpg', locale('FC BARCELONA','巴塞罗那')) + '<div class="card-copy"><time datetime="' + date + '">' + date.replace('-', '.') + '</time>' +
     '<strong>' + locale(en + ' Champions', cn + '冠军') + '</strong></div></a>';
-}).join('');
+});
+document.querySelector('#trophies').innerHTML = [0, 1].map(column =>
+  '<div class="honour-stack">' + trophyCards.filter((_, index) => index % 2 === column).join('') + '</div>'
+).join('');
 
 if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches &&
     'IntersectionObserver' in window) {
