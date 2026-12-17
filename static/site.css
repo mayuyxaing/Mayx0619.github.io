@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Text&family=Instrument+Sans:wght@600;700&display=swap");
 @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css");
 :root{--ink:#202c3d;--slate:#526177;--navy:#192b48;--blue:#234f98;--line:#e2e8f1;--soft:#f5f8fc;--white:#fff;--sidebar:265px;--column-gap:32px;color-scheme:light}
 *{box-sizing:border-box}
@@ -104,3 +105,67 @@ pre{background:var(--soft);border:1px solid var(--line);padding:12px;white-space
 @media(max-width:650px){.wrap{width:calc(100% - 30px)}.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px}.top nav{order:3;width:100%;gap:4px 13px;padding-right:0}.layout{display:block;padding-top:26px}.profile{position:static;margin:0 auto 30px;max-width:300px}.portrait{width:95px}.paper{grid-template-columns:1fr}.paper figure{width:min(100%,345px)}.entries li{grid-template-columns:83px minmax(0,1fr)}html{scroll-padding-top:8rem}}
 
 .profile .name { text-align:left; }
+
+:root{--navy:#172847;--line:#dce4f1;--blue:#2658a4;--column-gap:clamp(48px,4vw,84px);--sidebar:clamp(315px,19vw,410px)}
+body{background:radial-gradient(ellipse at 32% 0%,#fffdf8 0%,transparent 58%),#f5f0e7;color:#26354c;font-size:18px}
+.wrap{width:min(1740px,calc(100% - clamp(48px,10vw,220px)))}
+.top{background:#faf8f4ee;border-bottom-color:#e9e3da;backdrop-filter:blur(14px)}
+.top::after{content:"";display:block;height:1px;background:linear-gradient(90deg,#98815d22,#b2946a90,#77647c35)}
+.top nav{gap:6px 8px;justify-content:space-between;padding-right:10px}
+.top nav a,.top .language{display:inline-flex;align-items:center;justify-content:center;font-size:1.06rem;font-weight:650;line-height:1.25;padding:8px 12px;background:#fff9;border:1px solid #dbe5f3;border-radius:9px}
+.top nav a:hover,.top .language:hover{color:#214f99;background:#edf4ff;border-color:#a9bfdf;box-shadow:0 5px 12px #253f7018}
+.layout{padding-block:42px 70px}
+.profile{isolation:isolate;width:100%;max-width:396px;justify-self:center;margin-inline:auto;transform:none;padding:12px clamp(8px,1.25vw,18px) 24px;background:transparent;border:0;box-shadow:none}
+.profile::before{content:"";position:absolute;inset:-16px -20px -26px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,#fffdf9b5,transparent 72%)}
+.profile > :is(.portrait,.name,.profile-links){inset-inline-start:auto}
+.profile > .portrait{margin-inline:auto;width:clamp(150px,10vw,168px)}
+.profile > .name{margin-top:20px;text-align:center;font-size:2.22rem}
+.profile > .profile-links{justify-content:center}
+.profile > .profile-links a{font-size:23px;width:42px;height:42px}
+.profile > .profile-education{width:fit-content;max-width:100%;margin-inline:auto;text-align:left;font-size:1.1rem}
+.profile .profile-education h2{font-size:1.22rem}
+.profile-education li+li{padding-top:12px;border-top:1px solid var(--line)}
+.layout>div{min-width:0}
+.layout>div>section{background:#fffdf974;border:1px solid #eae4da90;padding:clamp(16px,1.8vw,26px);border-radius:18px;box-shadow:0 5px 20px #50433207}
+.layout>div>section+section{margin-top:20px}
+.layout>div>.intro{background:linear-gradient(115deg,#fffdf9b5,#eee6d87a);border-top:1px solid #d8c7ad}
+
+.layout>div>section>h2{border-left:3px solid #a58355;border-bottom-color:#ebe4d9;padding-left:12px;font-size:1.65rem}
+html[lang="en"] .profile .name{font-family:"DM Serif Text",Georgia,serif;font-weight:400}
+html[lang="en"] .layout>div>section>h2{font-family:"Instrument Sans","Segoe UI",sans-serif;font-weight:700}
+.profile .name{color:#29273b;text-shadow:0 3px 14px #aa8c5720}
+.paper{margin-block:12px;padding:16px;border:1px solid #ebe5dc;border-radius:13px;background:#fffdf96e}
+.paper h3{font-size:1.2rem}
+.summary,.actions{font-size:1rem}
+.entries time,.when,.authors,.meta{font-size:.98rem}
+.actions a,.cite-toggle{padding:3px 8px;border-radius:5px;background:#eaf0fb}
+.figure-link img{width:100%;height:auto;max-height:260px;object-fit:contain}
+.entries li+li{border-top:1px solid #e6ebf5}
+#awards .entries li,#teaching .entries li{column-gap:26px}
+#teaching .entries li{grid-template-columns:max-content minmax(0,1fr)}
+#teaching .entries li>:first-child{white-space:nowrap}
+html[lang="zh-CN"] body,html[lang="zh-CN"] .profile .name,html[lang="zh-CN"] .intro h2,html[lang="zh-CN"] h1,html[lang="zh-CN"] .language,html[lang="zh-CN"] .cite-toggle{font-family:"Times New Roman",KaiTi,"楷体",STKaiti,"华文楷体",serif}
+@media(prefers-reduced-motion:no-preference){.top nav a,.top .language{transition:background-color .18s,box-shadow .18s,transform .18s}.top nav a:hover,.top .language:hover{transform:translateY(-2px)}}
+@media(max-width:1050px){:root{--sidebar:255px;--column-gap:26px}.top nav a,.top .language{font-size:.95rem;padding:7px 9px}}
+@media(max-width:650px){.wrap{width:calc(100% - 26px)}body{font-size:17px}.layout{padding-top:22px}.profile::before{inset:-8px 0 -18px}}
+@media(max-width:520px){#teaching .entries li{grid-template-columns:1fr;row-gap:2px}}
+
+.layout>div>section>h2{font-weight:700;letter-spacing:normal;line-height:1.22;padding-bottom:9px;margin-bottom:14px}
+html[lang="zh-CN"] .layout>div>section{font-size:20px}
+html[lang="zh-CN"] .layout>div>section .summary{font-size:1.12rem}
+html[lang="zh-CN"] .profile > .profile-education {font-size:1.25rem}
+html[lang="zh-CN"] .profile .profile-education h2 {font-size:1.38rem}
+html[lang="zh-CN"] .top nav a,
+html[lang="zh-CN"] .top .language {font-size:1.2rem}
+html[lang="zh-CN"] #hobbies .hobby-card h3 {font-size:1.28rem}
+html[lang="zh-CN"] #hobbies .hobby-card p {font-size:1.14rem}
+@media(max-width:1050px){
+ html[lang="zh-CN"] .top nav a,
+ html[lang="zh-CN"] .top .language {font-size:1.06rem}
+}
+#about h2::before {content:"\1F44B";display:inline-block;font-size:.8em;margin-inline-end:.45em}
+
+.top .brand {visibility:hidden}
+html[lang="en"] #hobbies .hobby-card p {font-size:1rem}
+#hobbies .hobby-image {position:relative;aspect-ratio:1/1;overflow:hidden;background:#eee8dd}
+#hobbies .hobby-image img {position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;object-position:center}
