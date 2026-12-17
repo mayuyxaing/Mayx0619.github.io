@@ -132,7 +132,7 @@ const intro = '<section class="intro" id="about"><h2>' +
     'I’m a PhD student in the School of Computer Science and Technology at Harbin Institute of Technology, Shenzhen, where I’m advised by ' + zhang + '. My research focuses on generative AI, particularly image and video generation.',
     '我是哈尔滨工业大学（深圳）计算机科学与技术学院的博士生，师从' + zhang + '。我目前主要研究生成式人工智能，重点关注图像和视频生成。'
   ) +
-  '</p></section>';
+  '</p><p>' + t("During my master’s studies in Applied Statistics at Xi’an Jiaotong University, I worked on using surrogate models and active learning to reduce the cost of expensive simulations. I’m now particularly interested in how video generation models can produce coherent motion and keep subjects and scenes consistent across frames.", "在西安交通大学攻读应用统计硕士期间，我研究了如何利用代理模型和主动学习降低昂贵仿真的成本。现在，我尤其关注视频生成中的运动连贯性，以及人物和场景如何在不同帧之间保持一致。") + '</p></section>';
 const researchIcons = ['📈','📊','💬'];
 const researchSection = section('research','🔬',t('Research interests','研究方向'),'<ul class="research">' + research.map(([label,body],index) => '<li><strong>' + entryIcon(researchIcons[index]) + local(label) + '</strong><br>' + local(body) + '</li>').join('') + '</ul>');
 const newsSection = section('news', '🔥', t('News', '动态'), entries([
