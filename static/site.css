@@ -169,3 +169,18 @@ html[lang="zh-CN"] #hobbies .hobby-card p {font-size:1.14rem}
 html[lang="en"] #hobbies .hobby-card p {font-size:1rem}
 #hobbies .hobby-image {position:relative;aspect-ratio:1/1;overflow:hidden;background:#eee8dd}
 #hobbies .hobby-image img {position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;object-position:center}
+/* Profile and body sizing */
+body {font-size:19px}
+.profile > .portrait {width:clamp(158px,11vw,182px)}
+.profile > .profile-links a {width:44px;height:44px;font-size:24px}
+.profile > .profile-education {font-size:1.16rem}
+html[lang="zh-CN"] .profile > .profile-education {font-size:1.31rem}
+html[lang="zh-CN"] .layout>div>section {font-size:21px}
+.summary {font-size:1.06rem}
+html[lang="zh-CN"] .layout>div>section .summary {font-size:1.18rem}
+.entries time,.when,.authors,.meta {font-size:1.02rem}
+html[lang="en"] #hobbies .hobby-card p {font-size:1.06rem}
+html[lang="zh-CN"] #hobbies .hobby-card p {font-size:1.2rem}
+@media(min-width:1051px){
+  .profile {position:sticky;left:auto;transform:translateX(clamp(-34px,calc(891px - 50vw),0px))}
+}
