@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Club · Barça Trophy Archive</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Quicksand:wght@600;700&display=swap">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0c101f;color:#fff;font:16px/1.5 "Segoe UI",system-ui,sans-serif}a{color:inherit}nav,main,.hero-inner{width:min(1100px,calc(100% - 40px));margin:auto}nav{display:flex;justify-content:space-between;padding:22px 0}.hero{background:linear-gradient(100deg,#111e49 12%,#151a3edb 46%,#8b143bb8),url('assets/hobbies/football.jpg') center 38%/cover;border-block:1px solid #ffffff26}.hero-inner{display:flex;align-items:center;gap:clamp(20px,6vw,84px);padding:clamp(55px,12vw,155px) 0}.crest{width:clamp(74px,16vw,180px);filter:drop-shadow(0 0 30px #ffc76b50)}.club{margin:0;color:#ffd179;font-weight:750;letter-spacing:.19em}h1{font-size:clamp(2.6rem,8vw,7rem);line-height:.96;letter-spacing:-.055em;text-transform:uppercase;margin:.16em 0}main{padding:46px 0 70px}h2{font-size:2rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}.trophy{border:1px solid #ffffff28;border-top:3px solid #a5214b;border-radius:12px;padding:20px;background:#171d35;text-decoration:none;display:grid;gap:6px;transition:background .2s,transform .2s}.trophy:hover,.trophy:focus-visible{background:#262e50;transform:translateY(-3px)}time{color:#ffd179;font-variant-numeric:tabular-nums}.gallery{color:#c3cbea;font-size:.9rem}.sources{margin-top:30px;color:#bac3df}@media(prefers-reduced-motion:reduce){.trophy{transition:none}}
 
@@ -49,7 +50,7 @@ nav{font-weight:700}nav a{text-decoration:none}
 .hero h1 {font-size:clamp(1.55rem,5.3vw,4.75rem);line-height:1.08;white-space:nowrap;margin:.22em 0}
 .crest {width:clamp(60px,13vw,155px);height:auto;display:block}
 .hero .club {font-size:clamp(.75rem,1.3vw,1rem)}
-.hero p[lang="es"] {font-size:clamp(.9rem,1.55vw,1.125rem);margin:.65em 0 0}
+.hero .motto-translation {font-size:clamp(.9rem,1.55vw,1.125rem);margin:.65em 0 0}
 nav,.section-nav {font-size:.95rem}
 main h2 {font-size:clamp(1.35rem,2.65vw,2rem);line-height:1.25}
 .card-copy strong,.trophy strong {font-size:1.05rem;line-height:1.35}
@@ -98,11 +99,209 @@ main {width:min(1800px,calc(100% - 48px))}
 #trophies .card-copy {display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
 .card-copy strong,#people .card-copy {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #trophies > .honour-stack {display:grid;gap:14px;min-width:0}
+
+body{
+ background:radial-gradient(ellipse at 0 38%,#dce6ff 0,transparent 40%),radial-gradient(ellipse at 100% 58%,#ffe0eb 0,transparent 44%),repeating-linear-gradient(120deg,#ffffff25 0 1px,transparent 1px 44px),#f4f5fd;
+}
+.hero{
+ position:relative;isolation:isolate;overflow:hidden;border-block:1px solid #ffda8650;
+ background:radial-gradient(ellipse at 17% 0%,#63a8ff88,transparent 55%),radial-gradient(ellipse at 96% 95%,#ec397b9c,transparent 52%),linear-gradient(112deg,#0d2353,#282b70 54%,#7d1947);
+}
+.hero::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(circle,#ffedbb 0 1px,transparent 1.6px) 0 0/19px 19px;
+ mask-image:linear-gradient(transparent 58%,#000);opacity:.23;
+}
+.hero-inner{width:min(1180px,calc(100% - 40px));justify-content:center;padding-block:clamp(66px,9vw,132px)}
+.hero-inner::before{
+ inset:-40% -45%;background:conic-gradient(from 224deg at 50% 0%,transparent 0deg,#7ab6ff24 22deg,transparent 36deg,#ffc58829 51deg,transparent 66deg);
+}
+.hero .crest{filter:drop-shadow(0 0 28px #ffd17865)}
+.hero h1{letter-spacing:-.04em;text-shadow:0 4px 26px #090f40a0}
+.hero .motto-translation{color:#f8e6fb}
+@media(min-width:1051px){
+ .archive-columns,.section-nav{gap:clamp(60px,6vw,120px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero-inner::before{animation:club-floodlights 11s ease-in-out infinite alternate}
+}
+@keyframes club-floodlights{
+ from{transform:translateX(-8%) rotate(-7deg);opacity:.45}
+ to{transform:translateX(8%) rotate(7deg);opacity:.9}
+}
+
+.hero nav {position:relative;z-index:2;width:min(1800px,calc(100% - 64px));padding:20px 0 0;font-size:clamp(1rem,1.25vw,1.2rem)}
+.hero nav a {padding:.42em .72em;border-radius:8px;background:#ffffff14;color:#fff}
+.hero nav a:hover {background:#ffffff2c}
+.hero-inner {width:min(1580px,calc(100% - 64px));gap:clamp(24px,5vw,105px);padding-block:clamp(40px,5.5vw,95px);overflow:visible}
+.hero .crest {width:clamp(65px,12vw,210px)}
+.hero h1 {font-size:clamp(1.65rem,6vw,7rem);line-height:1.02}
+.hero .club {font-size:clamp(.85rem,1.3vw,1.2rem)}
+.hero .motto-translation {font-size:clamp(1rem,1.65vw,1.4rem)}
+@media(max-width:600px){
+ .hero nav,.hero-inner {width:calc(100% - 32px)}
+ .hero h1 {font-size:clamp(1rem,7vw,2.5rem)}
+}
+
+.hero-inner {
+  flex-direction:column;
+  text-align:center;
+  gap:18px;
+  padding-block:clamp(35px,4.5vw,70px) clamp(48px,6vw,90px);
+}
+.hero .crest {width:clamp(68px,7.5vw,110px)}
+.hero .club {font-size:clamp(.72rem,1.1vw,.9rem);letter-spacing:.24em}
+.hero h1 {font-size:clamp(1.35rem,5.5vw,4.25rem);margin:.3em 0 .2em;letter-spacing:-.045em}
+.hero .motto-translation {font-size:clamp(.92rem,1.6vw,1.15rem);margin:.7em 0 0}
+.hero nav a {background:transparent;border:1px solid #ffffff50}
+@media(max-width:600px){html[lang="zh-CN"] .hero h1{font-size:clamp(1rem,6vw,2rem)}}
+.section-nav a {font-size:1.08rem;padding:12px 22px}
+
+.hero-inner {gap:16px;padding-block:clamp(28px,3.8vw,58px) clamp(42px,5vw,76px)}
+.hero .crest {width:clamp(72px,7.3vw,104px)}
+.hero .club {font-size:clamp(.84rem,1.35vw,1.05rem);letter-spacing:.17em;line-height:1.4}
+.hero h1 {font-size:clamp(1.55rem,5vw,4.6rem);font-weight:780;line-height:1.08;letter-spacing:-.035em;margin:.24em 0}
+.hero .motto-translation {font-size:clamp(1rem,1.7vw,1.28rem);line-height:1.35;margin:.4em 0 0}
+.section-nav a {font-size:clamp(1.22rem,1.65vw,1.55rem);line-height:1.25;padding:.65em 1.25em;min-width:7em;text-align:center}
+@media(max-width:600px){
+  .hero h1 {font-size:clamp(1rem,6.7vw,2.3rem)}
+  html[lang="zh-CN"] .hero h1 {font-size:clamp(1rem,6vw,2rem)}
+  .section-nav a {min-width:0}
+}
+
+.hero-rails {position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.hero-rails span {position:absolute;top:17%;width:clamp(180px,32vw,760px);height:75%;color:#77baff;opacity:.78}
+.hero-rails span:first-child {left:-4%}
+.hero-rails span:last-child {right:-4%;color:#ff88aa;transform:scaleX(-1)}
+.hero-rails span::before,.hero-rails span::after {
+ content:"";position:absolute;inset:0;border:1px solid currentColor;border-left-color:transparent;border-top-color:transparent;
+ border-radius:50%;transform:rotate(-24deg);box-shadow:0 12px 30px -15px currentColor
+}
+.hero-rails span::after {inset:12% 7%;opacity:.56}
+@media(prefers-reduced-motion:no-preference){
+ .hero-rails span::after {animation:rail-shimmer 6s ease-in-out infinite alternate}
+ .hero-rails span:last-child::after {animation-delay:-3s}
+}
+@keyframes rail-shimmer {from{transform:translate(-4%,7%) rotate(-24deg);opacity:.26}to{transform:translate(5%,-5%) rotate(-20deg);opacity:.82}}
+@media(max-width:760px){.hero-rails span{opacity:.28;width:24vw}.hero-rails span:first-child{left:-14%}.hero-rails span:last-child{right:-14%}}
+
+.section-nav {justify-content:center;justify-items:center}
+.section-nav a {transition:box-shadow .22s,background-color .22s}
+.section-nav a:hover,.section-nav a:focus-visible {background:#fff;box-shadow:0 0 0 3px #6666ce38,0 8px 28px #494ab039}
+.hero-rails {background:linear-gradient(90deg,transparent,#94baff8c 45%,#ffc4a58c 55%,transparent) center bottom / 100% 2px no-repeat}
+.hero-rails::after {content:"";position:absolute;bottom:0;left:0;width:18%;height:2px;background:linear-gradient(90deg,transparent,#fff1c3,transparent);opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .hero-rails::after {animation:edge-glint 8s ease-in-out infinite}
+}
+@keyframes edge-glint {
+ 0%,100% {opacity:0}
+ 18%,72% {opacity:.9}
+ 0% {transform:translateX(-100%)}
+ 100% {transform:translateX(560%)}
+}
+
+body {
+  background:
+    repeating-linear-gradient(125deg,transparent 0 35px,#536ab50b 35px 36px),
+    linear-gradient(95deg,#d9e5ff,#f1f4ff 39%,#fcf0f6 62%,#f8dce9);
+}
+.archive-columns section {
+  padding:clamp(12px,1.1vw,20px);
+  border:1px solid #586cbe24;
+  border-radius:20px;
+  background:linear-gradient(155deg,#fff9,#d9e5ff60);
+  box-shadow:0 10px 36px #233e790b;
+}
+.archive-columns #people-section {
+  border-color:#aa447c24;
+  background:linear-gradient(155deg,#fff9,#f9d9e960);
+}
+.archive-columns section > h2 {margin-top:0}
+.section-nav {margin-bottom:26px}
+@media (min-width:1051px){
+  main {width:min(2500px,calc(100% - clamp(40px,3vw,80px)))}
+  .archive-columns,.section-nav {gap:clamp(46px,3.3vw,80px)}
+  .archive-columns {align-items:start}
+}
+
+.archive-columns #honours-section {--section-accent:#2456b7;--section-tint:#edf3ff}
+.archive-columns #people-section {--section-accent:#a72a61;--section-tint:#fff0f6}
+.archive-columns section > h2,.legends-title {
+  display:flex;align-items:center;gap:12px;color:#172746;
+  border-bottom:1px solid color-mix(in srgb,var(--section-accent) 22%,transparent);
+  padding-block:4px 14px;
+}
+.archive-columns section > h2::before,.legends-title::before {
+  content:"";width:4px;height:1em;flex:none;border-radius:3px;background:var(--section-accent)
+}
+.archive-columns .trophy {border-color:color-mix(in srgb,var(--section-accent) 15%,white)}
+.archive-columns .photo img {background:var(--section-tint)}
+.archive-columns .card-copy {background:linear-gradient(#fff,var(--section-tint))}
+.section-nav a:first-child {color:#2456b7;border:1px solid #2456b72c}
+.section-nav a:last-child {color:#a72a61;border:1px solid #a72a612c}
+@media(min-width:1051px){
+  .archive-columns::before {
+    border:0;width:2px;left:calc(50% - 1px);
+    background:linear-gradient(#627fd477,#bd669770 55%,transparent)
+  }
+}
+
+main .archive-columns section > h2, main .legends-title {
+ font-size:clamp(1.35rem,2.65vw,2rem);font-weight:700;line-height:1.25
+}
+.club-scenery {position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.club-scenery span {position:absolute;inset-block:0;width:32%;opacity:.36;background:repeating-linear-gradient(110deg,#1749a855 0 24px,#ad245650 24px 48px);mask-image:linear-gradient(90deg,#000,transparent)}
+.club-scenery span:last-of-type {right:0;transform:scaleX(-1)}
+.club-scenery i {
+ position:absolute;inset:auto -12% -28% ;height:58%;border-radius:50% 50% 0 0;
+ background:repeating-radial-gradient(ellipse at 50% 100%,#07143178 0 9px,#ffd47d28 10px 11px,#08132e75 12px 20px)
+}
+.senyera {
+ width:40px;height:12px;margin:0 auto 10px;border-radius:2px;
+ background:repeating-linear-gradient(to bottom,#ffda56 0 11.111%,#c72640 11.111% 22.222%);
+ box-shadow:0 0 14px #ffcf5938
+}
+
+body {container-type:inline-size}
+main {position:relative;isolation:isolate;padding-top:38px}
+main::before {
+  content:"";position:absolute;z-index:-1;pointer-events:none;top:0;
+  left:50%;width:100cqw;height:116px;transform:translateX(-50%);
+  background:linear-gradient(100deg,#274a9444,#30285c35 50%,#a52c6542);
+  mask-image:linear-gradient(#000,transparent);
+}
+.section-nav {position:relative;isolation:isolate}
+.section-nav a {position:relative}
+@media(min-width:1051px){
+  .section-nav::before {
+    content:"";position:absolute;z-index:-1;top:50%;left:25%;right:25%;height:1px;
+    background:linear-gradient(90deg,#2456b766,#bd965c99,#a72a6166);
+  }
+  .section-nav::after {
+    content:"";position:absolute;top:50%;left:50%;width:7px;height:7px;
+    transform:translate(-50%,-50%) rotate(45deg);
+    background:#b89559;box-shadow:0 0 0 4px #f4e9d5;
+  }
+}
+
+.hero .crest {width:clamp(78px,8vw,116px)}
+.hero .senyera {width:44px;height:13px}
+.hero .club {font-size:clamp(1rem,1.65vw,1.32rem)}
+.hero h1 {font-family:"Barlow Condensed","Arial Narrow","Segoe UI",sans-serif;font-weight:800;letter-spacing:.015em;text-shadow:0 3px 0 #281d57,0 7px 20px #100b4855}
+.hero .motto-translation {font-family:Quicksand,"Segoe UI",sans-serif;font-weight:700}
+html[lang="zh-CN"] .hero h1 {font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;letter-spacing:0}
+html[lang="zh-CN"] .hero h1 {font-family:"ZCOOL KuaiLe","Microsoft YaHei UI",sans-serif;font-weight:400;letter-spacing:0}
+html[lang="zh-CN"] body {font-family:KaiTi,"楷体",STKaiti,"华文楷体",serif}
+
+html[lang="zh-CN"] #trophies .card-copy strong,
+html[lang="zh-CN"] #people .card-copy {font-size:1.3rem}
+html[lang="zh-CN"] #trophies .card-copy time {font-size:1.05rem}
+html[lang='zh-CN'] .section-nav a {font-size:clamp(1.36rem,1.8vw,1.7rem)}
 </style>
-<nav><a id="back" href="index.html#hobbies"></a><a id="language" href="?lang=zh">中文</a></nav>
-<header class="hero"><div class="hero-inner">
+
+<header class="hero"><div class="club-scenery" aria-hidden="true"><span></span><span></span><i></i></div><div class="hero-rails" aria-hidden="true"><span></span><span></span></div><nav><a id="back" href="index.html#hobbies"></a><a id="language" href="?lang=zh">中文</a></nav><div class="hero-inner">
 <a href="https://www.fcbarcelona.com/en/club/identity/the-crest"><img class="crest" src="https://images.fotmob.com/image_resources/logo/teamlogo/8634.png" alt="FC Barcelona crest" width="180" height="180"></a>
-<div><p class="club">FC BARCELONA</p><h1 lang="ca">Més que un club</h1><p lang="es">Somos más que un club.</p></div>
+<div><div class="senyera" role="img" aria-label="Senyera"></div><p class="club">FC BARCELONA</p><h1 lang="ca">Més que un club</h1><p class="motto-translation" lang="es">Somos más que un club.</p></div>
 </div></header>
 <main><div class="section-nav"><a id="honours-tab" href="#honours-section"></a><a id="people-tab" href="#people-section"></a></div><div class="archive-columns"><section id="honours-section"><h2 id="title"></h2><div class="grid" id="trophies"></div></section><section id="people-section"><h2 id="people-title"></h2><div id="people"></div></section></div>
 <p class="sources"><a id="source" href="https://www.fcbarcelona.com/en/football/first-team/honours"></a></p></main>
@@ -110,6 +309,20 @@ main {width:min(1800px,calc(100% - 48px))}
 const zh = new URLSearchParams(location.search).get('lang') === 'zh';
 document.documentElement.lang = zh ? 'zh-CN' : 'en';
 const locale = (en, cn) => zh ? cn : en;
+if (zh) {
+  const displayFont = document.createElement('link');
+  displayFont.rel = 'stylesheet';
+  displayFont.href = 'https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap&text=' + encodeURIComponent('我们不仅仅是一家俱乐部');
+  document.head.append(displayFont);
+  document.querySelector('.hero .club').textContent = '巴塞罗那足球俱乐部';
+  const motto = document.querySelector('.hero h1');
+  motto.textContent = '我们不仅仅是一家俱乐部';
+  motto.lang = 'zh-CN';
+  const subtitle = document.querySelector('.hero .motto-translation');
+  subtitle.textContent = 'Més que un club';
+  subtitle.lang = 'ca';
+}
+
 document.querySelector('#back').textContent = locale('← Beyond the Lab','← 学术之外');
 document.querySelector('#back').href = 'index.html' + (zh ? '?lang=zh' : '') + '#hobbies';
 document.querySelector('#language').textContent = locale('中文','English');
@@ -119,7 +332,7 @@ document.querySelector('#source').textContent = locale('FC Barcelona official ho
 
 document.querySelector('#honours-tab').textContent = locale('Honours','荣誉');
 document.querySelector('#people-tab').textContent = locale('People','人物');
-document.querySelector('#people-title').textContent = locale('2026 ~ 27 First Team','2026 ~ 2027 一队');
+document.querySelector('#people-title').textContent = locale('2026 ~ 27 First Team','2026 - 2027 一队');
 
 function photo(path, label) {
   return '<div class="photo"><span>' + label + '</span><img src="' + path + '?v=1fc9209' +
