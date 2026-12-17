@@ -85,6 +85,13 @@ main {width:min(1800px,calc(100% - 48px))}
 #trophies .photo img {grid-area:1/1;position:relative;height:auto;display:block}
 #trophies .photo img[hidden] {display:none}
 #trophies .photo:has(img:not([hidden])) span {display:none}
+
+#people > .grid + .grid {margin-top:18px}
+@media (min-width:1051px) {
+  .archive-columns {position:relative}
+  .archive-columns::before {content:"";position:absolute;inset-block:0;left:50%;border-left:1px solid #e2e8f1;pointer-events:none}
+  .section-nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,54px);justify-items:start}
+}
 </style>
 <nav><a id="back" href="index.html#hobbies"></a><a id="language" href="?lang=zh">中文</a></nav>
 <header class="hero"><div class="hero-inner">
@@ -101,12 +108,12 @@ document.querySelector('#back').textContent = locale('← Beyond the Lab','← �
 document.querySelector('#back').href = 'index.html' + (zh ? '?lang=zh' : '') + '#hobbies';
 document.querySelector('#language').textContent = locale('中文','English');
 document.querySelector('#language').href = zh ? 'club.html' : '?lang=zh';
-document.querySelector('#title').textContent = locale('Men’s first-team trophies · Since 2015','男足一线队夺冠时间线 · 2015 年至今');
+document.querySelector('#title').textContent = locale('Champions','冠军');
 document.querySelector('#source').textContent = locale('FC Barcelona official honours','巴萨官方荣誉名录');
 
 document.querySelector('#honours-tab').textContent = locale('Honours','荣誉');
 document.querySelector('#people-tab').textContent = locale('People','人物');
-document.querySelector('#people-title').textContent = locale('People','人物');
+document.querySelector('#people-title').textContent = locale('2026–27 First Team','2026–2027 一队');
 
 function photo(path, label) {
   return '<div class="photo"><span>' + label + '</span><img src="' + path + '?v=1fc9209' +
@@ -115,29 +122,29 @@ function photo(path, label) {
 
 const people = [
   ["","joan-garcia","Joan García","霍安·加西亚"],
-  ["","joao-cancelo","João Cancelo","若昂·坎塞洛"],
-  ["","alejandro-balde","Alejandro Balde","亚历杭德罗·巴尔德"],
-  ["","brian-farinas","Brian Fariñas","布赖恩·法里尼亚斯"],
-  ["","pau-cubarsi","Pau Cubarsí","保·库巴西"],
-  ["","gavi","Pablo Martín Páez Gavira (Gavi)","巴勃罗·马丁·派斯·加维拉（加维）"],
-  ["","fermin-lopez","Fermín López","费尔明·洛佩斯"],
-  ["","pedri","Pedro González López (Pedri)","佩德罗·冈萨雷斯·洛佩斯（佩德里）"],
-  ["","gabriel-jesus","Gabriel Jesus","加布里埃尔·热苏斯"],
-  ["","yamal","Lamine Yamal","拉明·亚马尔"],
   ["","raphinha","Raphael Dias Belloli (Raphinha)","拉斐尔·迪亚斯·贝洛利（拉菲尼亚）"],
+  ["","yamal","Lamine Yamal","拉明·亚马尔"],
+  ["","pedri","Pedro González López (Pedri)","佩德罗·冈萨雷斯·洛佩斯（佩德里）"],
+  ["","fermin-lopez","Fermín López","费尔明·洛佩斯"],
+  ["","anthony-gordon","Anthony Gordon","安东尼·戈登"],
+  ["","dani-olmo","Dani Olmo","达尼·奥尔莫"],
+  ["","jules-kounde","Jules Koundé","儒勒·孔德"],
+  ["","joao-cancelo","João Cancelo","若昂·坎塞洛"],
+  ["","frenkie-de-jong","Frenkie de Jong","弗伦基·德容"],
+  ["","gerard-martin","Gerard Martín","赫拉德·马丁"],
+  ["","karim-adeyemi","Karim Adeyemi","卡里姆·阿德耶米"],
+  ["","eric-garcia","Eric García","埃里克·加西亚"],
+  ["","alejandro-balde","Alejandro Balde","亚历杭德罗·巴尔德"],
+  ["","pau-cubarsi","Pau Cubarsí","保·库巴西"],
+  ["","rodrigo","Rodrigo","罗德里戈"],
+  ["","gavi","Pablo Martín Páez Gavira (Gavi)","巴勃罗·马丁·派斯·加维拉（加维）"],
+  ["","gabriel-jesus","Gabriel Jesus","加布里埃尔·热苏斯"],
   ["","xavi-espart","Xavi Espart","哈维·埃斯帕特"],
   ["","szczesny","Wojciech Szczęsny","沃伊切赫·什琴斯尼"],
-  ["","karim-adeyemi","Karim Adeyemi","卡里姆·阿德耶米"],
   ["","andreas-christensen","Andreas Christensen","安德烈亚斯·克里斯滕森"],
-  ["","rodrigo","Rodrigo","罗德里戈"],
-  ["","anthony-gordon","Anthony Gordon","安东尼·戈登"],
-  ["","gerard-martin","Gerard Martín","赫拉德·马丁"],
   ["","roony-bardghji","Roony Bardghji","鲁尼·巴尔德吉"],
-  ["","dani-olmo","Dani Olmo","达尼·奥尔莫"],
-  ["","frenkie-de-jong","Frenkie de Jong","弗伦基·德容"],
+  ["","brian-farinas","Brian Fariñas","布赖恩·法里尼亚斯"],
   ["","marc-bernal","Marc Bernal","马克·贝尔纳尔"],
-  ["","jules-kounde","Jules Koundé","儒勒·孔德"],
-  ["","eric-garcia","Eric García","埃里克·加西亚"],
   ["","dominik-livakovic","Dominik Livaković","多米尼克·利瓦科维奇"],
   ["","jesse-bisiwu","Jesse Bisiwu","杰西·比西乌"],
   ["","hamza-abdelkarim","Hamza Abdelkarim","哈姆扎·阿卜杜勒卡里姆"],
@@ -159,7 +166,7 @@ const playerCard = ([number,id,en,cn]) =>
 document.querySelector('#people').innerHTML = [
   [locale('2026–27 First Team','2026–27 一线队'), people.filter(([number]) => number)],
   [locale('Former Players','巴萨旧将'), people.filter(([number]) => !number)]
-].map(([title, players]) => '<h3>' + title + '</h3><div class="grid">' +
+].map(([title, players]) => '<div class="grid" aria-label="' + title + '">' +
   players.map(playerCard).join('') + '</div>').join('');
 
 const competitions = {
