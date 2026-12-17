@@ -44,11 +44,25 @@ nav{font-weight:700}nav a{text-decoration:none}
   from {opacity:0;transform:translateY(18px) scale(.97)}
   to {opacity:1;transform:none}
 }
+
+.hero-inner {gap:clamp(18px,4vw,52px);padding-block:clamp(46px,8vw,110px)}
+.hero h1 {font-size:clamp(1.55rem,5.3vw,4.75rem);line-height:1.08;white-space:nowrap;margin:.22em 0}
+.crest {width:clamp(60px,13vw,155px);height:auto;display:block}
+.hero .club {font-size:clamp(.75rem,1.3vw,1rem)}
+.hero p[lang="es"] {font-size:clamp(.9rem,1.55vw,1.125rem);margin:.65em 0 0}
+nav,.section-nav {font-size:.95rem}
+main h2 {font-size:clamp(1.35rem,2.65vw,2rem);line-height:1.25}
+.card-copy strong,.trophy strong {font-size:1.05rem;line-height:1.35}
+.trophy time,.gallery,.sources {font-size:.875rem}
+@media (max-width:600px) {
+  .hero-inner {flex-direction:column;text-align:center;gap:18px}
+  .hero h1 {font-size:clamp(1rem,7vw,2.5rem)}
+}
 </style>
 <nav><a id="back" href="index.html#hobbies"></a><a id="language" href="?lang=zh">中文</a></nav>
 <header class="hero"><div class="hero-inner">
 <a href="https://www.fcbarcelona.com/en/club/identity/the-crest"><img class="crest" src="https://images.fotmob.com/image_resources/logo/teamlogo/8634.png" alt="FC Barcelona crest" width="180" height="180"></a>
-<div><p class="club">FC BARCELONA</p><h1 lang="ca">Més que<br>un club</h1><p lang="es">Somos más que un club.</p></div>
+<div><p class="club">FC BARCELONA</p><h1 lang="ca">Més que un club</h1><p lang="es">Somos más que un club.</p></div>
 </div></header>
 <main><div class="section-nav"><a id="honours-tab" href="#honours-section"></a><a id="people-tab" href="#people-section"></a></div><section id="honours-section"><h2 id="title"></h2><div class="grid" id="trophies"></div></section><section id="people-section"><h2 id="people-title"></h2><div class="grid" id="people"></div></section>
 <p class="sources"><a id="source" href="https://www.fcbarcelona.com/en/football/first-team/honours"></a></p></main>
