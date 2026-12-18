@@ -194,12 +194,12 @@ const teachingSection = section(
   ]))
 );
 const contact = section('contact','✉️',t('Contact me!','联系我'),'<div class="contact"><p>' +
-  t('Feel free to get in touch about active learning, surrogate models, or data selection.','欢迎来信交流主动学习、代理模型或训练数据选择。') +
+  t('Feel free to get in touch with me.','欢迎来信交流。') +
   '</p><p>' + link('mailto:' + email,email) + '</p></div>');
 const interests = [
-  ['football','⚽',t('Club','俱乐部'),t('I’ve been a Barça fan for 12 years, and Messi is still my favourite player. Fingers crossed I get to see Barça lift the Champions League trophy in 2027!','看巴萨踢球已经 12 年了，梅西依然是我最喜欢的球员。希望 2027 年能看到巴萨再一次捧起大耳朵杯！')],
-  ['fitness','🏋️',t('Fitness','健身'),t('When I’ve got a bit of time to spare, I like to head to the gym and lift a few weights. It’s a good excuse to get away from my desk.','闲着没事就去健身房随便练练，举举铁，顺便给自己找个离开书桌的理由。')],
-  ['guitar','🎸',t('Guitar','吉他'),t('I’m a folk singer in my spare time. Give me an acoustic guitar and a quiet evening, and I’ll happily spend it singing my favourite songs.','闲暇时也是个民谣歌手。一把木吉他，一个安静的晚上，弹唱几首喜欢的歌就很开心。')]
+  ['football','⚽',t('Club','俱乐部'),t('I’ve been a Barça fan for 12 years. Fingers crossed I get to see Barça lift the Champions League trophy in 2027!','看巴萨踢球已经 12 年了，希望 2027 年能看到巴萨再一次捧起大耳朵杯！')],
+  ['fitness','🏋️',t('Fitness','健身'),t('When I’ve got a bit of time to spare, I like to head to the gym. It’s a good excuse to get away from my desk.','闲着没事就去健身房随便练练，顺便给自己找个离开书桌的理由。')],
+  ['guitar','🎸',t('Guitar','吉他'),t('I’m a folk singer in my spare time. Give me an acoustic guitar and I’ll happily spend it singing my favourite songs.','闲暇时也是个民谣歌手。一把木吉他，弹唱几首喜欢的歌就很开心。')]
 ];
 const hobbiesTitle = t('Beyond the Lab','学术之外');
 const hobbies = section('hobbies','☕',hobbiesTitle,
@@ -208,7 +208,7 @@ const hobbies = section('hobbies','☕',hobbiesTitle,
     '" aria-hidden="true">' + icon + '</div><figcaption><h3>' + label +
     '</h3><p>' + description + '</p></figcaption></figure>';
     return key === 'football'
-      ? '<a href="club.html' + query + '" style="display:grid;color:inherit;text-decoration:none" aria-label="' + t('Club · Barça trophy archive','俱乐部 · 巴萨夺冠相册') + '">' + card + '</a>'
+      ? '<a href="club.html' + query + '" style="display:grid;color:inherit;text-decoration:none" aria-label="' + t('Barça club · Barça trophy archive','巴萨俱乐部 · 巴萨夺冠相册') + '">' + card + '</a>'
       : card;
   }).join('') + '</div>');
 const awardIcons = ['🎓','🥈','🌟'];
@@ -225,7 +225,7 @@ const education = '<section class="profile-education">' +
       t('PhD · Computer Science and Technology', '博士 · 计算机科学与技术') +
     '</span><span>' + t('Supervisor: ', '导师：') + zhang +
     '</span></li>' +
-    '<li><span>2024.09 ~ 2027.06</span><strong>' +
+    '<li><span>2024.09 ~ 2026.06</span><strong>' +
       t('Xi’an Jiaotong University', '西安交通大学') +
     '</strong><span>' +
       t('Master’s · Applied Statistics', '硕士 · 应用统计') +
